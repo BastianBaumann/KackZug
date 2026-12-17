@@ -60,6 +60,9 @@ Critical path: T-001 -> T-004 -> T-005/T-006 -> T-008 -> T-012/T-015 -> T-016 ->
   - **Log:**
     - [2026-10-21] (@Core) DONE: ViewLocator caches page views; ContentControl without transition; week rebuilds only on data/day change and not after its own toggle saves; shifts no rebuild on show; NumericUpDown/TimePicker fixed 48 px centred; theme, Hin/Rueck and import targets are RadioButtons (ToggleButton theme, GroupName); release.yml marks tags with "-" as pre-release (version without suffix).
     - [2026-10-21] (@Core) VERIFY: 87/87 tests, tour 53/53 incl. real radio clicks, field height, view reuse; pushed dev 1bff57b, main untouched (developer: app is being tested) · not verified: speed on the developer's phone
+- [ ] **T-075** Gesamtprüfung M2 · owner: @Core · milestone-check: M2 · origin: Board 2026-12-17
+  - Prüfe, ob der Stand auf dev als Ganzes funktioniert, nicht nur jede Aufgabe für sich: baue das Projekt mit seinen eigenen Skripten, führe alle Tests aus und starte die App kurz, wo das geht. Typische Lücken: eine neue Klasse nicht registriert, zwei Aufgaben haben dieselbe Stelle geändert, ein Build-Ziel bricht. Kleine, eindeutige Integrationsfehler behebst du hier; alles Größere als Folgeaufgabe, was nur der Entwickler prüfen kann (auf dem Gerät, Aussehen) als manuelle Folgeaufgabe.
+  - **DoD:** Build und alle Tests auf dev grün; Befunde stehen als Folgeaufgaben da.
 
 ## M3 / E-07: Planung und Details (2026-10-21, developer choice B1, B2, B4; dev branch only)
 - [x] **T-031** Plan next week: WeekSwitcher "Diese Woche / Naechste Woche", AppData.NextWeek (created on first open: copy or empty), rollover takes NextWeek, checks use it · owner: @Core · origin: Backlog B1 · claimed: @Core @ 2026-10-21
