@@ -41,6 +41,9 @@ Critical path: T-001 -> T-004 -> T-005/T-006 -> T-008 -> T-012/T-015 -> T-016 ->
 - [x] **T-022** Real-device test: share from DB Navigator, alarm while locked, reboot, update install · owner: @Dev/Bastian · depends-on: T-017
   - **DoD:** developer confirms each point.
   - [2026-11-10] (@Dev/Bastian) DONE: erledigt
+- [ ] **T-074** Gesamtprüfung M1 · owner: @Core · milestone-check: M1 · origin: Board 2026-12-17
+  - Prüfe, ob der Stand auf dev als Ganzes funktioniert, nicht nur jede Aufgabe für sich: baue das Projekt mit seinen eigenen Skripten, führe alle Tests aus und starte die App kurz, wo das geht. Typische Lücken: eine neue Klasse nicht registriert, zwei Aufgaben haben dieselbe Stelle geändert, ein Build-Ziel bricht. Kleine, eindeutige Integrationsfehler behebst du hier; alles Größere als Folgeaufgabe, was nur der Entwickler prüfen kann (auf dem Gerät, Aussehen) als manuelle Folgeaufgabe.
+  - **DoD:** Build und alle Tests auf dev grün; Befunde stehen als Folgeaufgaben da.
 
 ## M2 / E-06: Feedback-Runde 1 (2026-10-20)
 - [x] **T-023** Adopt Design System "ZugKacke": app icon (real orange background instead of DB red #EC0016, Q-006), wordmark as "KackZug" (Q-007), notification small icon, tokens -> Tokens.axaml (light/dark), Inter font, its icon set, component styles, text tone · owner: @Core · depends-on: none · origin: dev request 2026-10-20, D-009, Q-006, Q-007
