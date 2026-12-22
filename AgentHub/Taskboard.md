@@ -139,7 +139,7 @@ Critical path: T-001 -> T-004 -> T-005/T-006 -> T-008 -> T-012/T-015 -> T-016 ->
 - [x] **T-044** Make the repo ready for outside contributions: CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, issue/PR templates, CODEOWNERS, dependabot, rulesets (main/dev/v* tags), CI read-only, release only via environment "release" and stable tags only from main · owner: @Core · origin: dev request 2026-10-21, Q-010 · claimed: @Core @ 2026-10-21
   - developer applied the GitHub settings 2026-10-21 (public, rulesets, environment release); secrets stay repository secrets (values not available)
   - developer confirmed the share fix on v0.3.1-dev.1 2026-10-21
-- [ ] **T-076** Gesamtprüfung M4 · owner: @Core · milestone-check: M4 · origin: Board 2026-12-17
+- [x] **T-076** Gesamtprüfung M4 · owner: @Core · milestone-check: M4 · origin: Board 2026-12-17
   - Prüfe, ob der Stand auf dev als Ganzes funktioniert, nicht nur jede Aufgabe für sich: baue das Projekt mit seinen eigenen Skripten, führe alle Tests aus und starte die App kurz, wo das geht. Typische Lücken: eine neue Klasse nicht registriert, zwei Aufgaben haben dieselbe Stelle geändert, ein Build-Ziel bricht. Kleine, eindeutige Integrationsfehler behebst du hier; alles Größere als Folgeaufgabe, was nur der Entwickler prüfen kann (auf dem Gerät, Aussehen) als manuelle Folgeaufgabe.
   - **DoD:** Build und alle Tests auf dev grün; Befunde stehen als Folgeaufgaben da.
 
