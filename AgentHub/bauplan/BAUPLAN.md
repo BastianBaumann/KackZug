@@ -1,6 +1,6 @@
 # Bauplan des Projekts
 
-Erzeugt aus AgentHub/bauplan/*.json (Revision 8); nicht von Hand ändern.
+Erzeugt aus AgentHub/bauplan/*.json (Revision 10); nicht von Hand ändern.
 Lage in dp im Rahmen (x/y, Breite×Höhe), Farben sind Rollen des Design-Systems.
 Notiz zum Projekt: KackZug: Android-App für Pendler. Schichten mit fester Hin- und Rückverbindung aus dem DB Navigator, Wochenplan, Einzelfahrten; prüft im Hintergrund bei bahn.de und meldet laut Ausfall, Verspätung, Gleiswechsel und gefährdete Anschlüsse. Kein Konto, keine eigene Server-Seite; Daten bleiben als JSON auf dem Gerät. Desktop-Fassung nur zum Entwickeln (gleiche Oberfläche, 400×820). Sprachen de/en, Design hell/dunkel, Akzentfarbe wählbar.
 Startseite: woche
@@ -299,7 +299,7 @@ Elemente:
     - Reiter „Sprache“ (sprache) Mitte bei 24/1320, 312×56, Einträge: System | Deutsch | English
     - Reiter „Design“ (thema) Mitte bei 24/1392, 312×40, Einträge: System | Hell | Dunkel
     - Knopf „Akzentfarbe (Farbwähler)“ (akzent) unten bei 24/1448, 312×48 – ColorPicker; ändert accent zur Laufzeit.
-    - Liste „Farbvorlagen“ (vorlagen) unten bei 24/1512, 312×88, Einträge: Orange | Blau | Grün | Violett, tut: Setzt die Akzentfarbe
+    - Liste „Farbvorlagen“ (vorlagen) unten bei 24/1512, 312×88, Einträge: Orange (Standard) | Petrol | Blau | Violett | Schiefer, tut: Setzt die Akzentfarbe
   - Text „Updates“ (updates-titel) unten bei 16/1624, 328×24, muted, Schrift small
   - Karte (updates) unten bei 16/1656, 328×200, Baustein einstellungsgruppe, Inhalt untereinander
     - Schalter „Nach Updates suchen“ (update-pruefen) unten bei 24/1664, 312×48
@@ -315,7 +315,7 @@ Zustände (sonst „normal“):
 
 ## Seite tutorial: Kurzanleitung
 Rahmen: Handy 360×736 (Dialog, Gruppe App)
-Notiz: Dialog über der App beim ersten Start und nach jedem Update (dann mit Versionstext). Fünf Schritte: Willkommen, Verbindung teilen, Woche planen, Einzelfahrten, Prüfen und melden, Damit Alarme ankommen. Punkte zeigen den Schritt. Zurück-Taste geht einen Schritt zurück.
+Notiz: Dialog über der App beim ersten Start und nach jedem Update (dann mit Versionstext). Sechs Schritte: Willkommen, Verbindung teilen, Woche planen, Einzelfahrten, Prüfen und melden, Damit Alarme ankommen. Punkte zeigen den Schritt. Zurück-Taste geht einen Schritt zurück.
 Hintergrund: bilder/tutorial-tutorial-1.png (Bildschirmfoto der Desktop-Fassung, Screenshot-Tour mit Beispieldaten)
 Elemente:
 - Bereich (abdunkeln) Mitte bei 0/0, 360×736, overlay, Inhalt untereinander

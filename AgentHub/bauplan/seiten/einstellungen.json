@@ -391,10 +391,11 @@
       "parent": "aussehen",
       "text": "Farbvorlagen",
       "items": [
-        "Orange",
+        "Orange (Standard)",
+        "Petrol",
         "Blau",
-        "Grün",
-        "Violett"
+        "Violett",
+        "Schiefer"
       ],
       "action": "Setzt die Akzentfarbe"
     },

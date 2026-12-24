@@ -1,6 +1,6 @@
 {
   "format": "bauplan/1",
-  "revision": 8,
+  "revision": 10,
   "note": "KackZug: Android-App für Pendler. Schichten mit fester Hin- und Rückverbindung aus dem DB Navigator, Wochenplan, Einzelfahrten; prüft im Hintergrund bei bahn.de und meldet laut Ausfall, Verspätung, Gleiswechsel und gefährdete Anschlüsse. Kein Konto, keine eigene Server-Seite; Daten bleiben als JSON auf dem Gerät. Desktop-Fassung nur zum Entwickeln (gleiche Oberfläche, 400×820). Sprachen de/en, Design hell/dunkel, Akzentfarbe wählbar.",
   "start": "woche",
   "pages": [

@@ -2,7 +2,7 @@
   "format": "bauplan/1",
   "id": "tutorial",
   "title": "Kurzanleitung",
-  "note": "Dialog über der App beim ersten Start und nach jedem Update (dann mit Versionstext). Fünf Schritte: Willkommen, Verbindung teilen, Woche planen, Einzelfahrten, Prüfen und melden, Damit Alarme ankommen. Punkte zeigen den Schritt. Zurück-Taste geht einen Schritt zurück.",
+  "note": "Dialog über der App beim ersten Start und nach jedem Update (dann mit Versionstext). Sechs Schritte: Willkommen, Verbindung teilen, Woche planen, Einzelfahrten, Prüfen und melden, Damit Alarme ankommen. Punkte zeigen den Schritt. Zurück-Taste geht einen Schritt zurück.",
   "kind": "dialog",
   "group": "App",
   "frame": {
