@@ -1,0 +1,526 @@
+{
+  "format": "bauplan/1",
+  "id": "woche",
+  "title": "Woche",
+  "note": "Startseite. Die Woche Montag bis Sonntag: jedem Tag eine Schicht geben oder frei lassen, Hin- und Rückfahrt einzeln an/aus, Live-Stand je Fahrt als Abzeichen. Vergangene Tage sind gesperrt und blass, heute ist hervorgehoben („HEUTE“). Kopfzeile, Update-Hinweis und Meldung (Toast) gehören zur Hülle (MainView) und gelten auf jeder Hauptseite; sie sind hier als Zustände eingetragen.",
+  "kind": "screen",
+  "group": "App",
+  "frame": {
+    "device": "phone",
+    "width": 360,
+    "height": 736
+  },
+  "elements": [
+    {
+      "id": "kopfzeile",
+      "type": "card",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 48,
+      "component": "kopfzeile",
+      "color": "surface",
+      "layout": "row",
+      "gap": "s"
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "x": 16,
+      "y": 8,
+      "w": 32,
+      "h": 32,
+      "parent": "kopfzeile",
+      "text": "Logo: Zug mit Gesicht auf orangem Grund"
+    },
+    {
+      "id": "marke",
+      "type": "text",
+      "x": 56,
+      "y": 8,
+      "w": 120,
+      "h": 32,
+      "parent": "kopfzeile",
+      "text": "KackZug",
+      "textStyle": "title",
+      "note": "„Kack“ in accent-ink, „Zug“ in text."
+    },
+    {
+      "id": "hauptleiste",
+      "type": "navigation",
+      "x": 0,
+      "y": 680,
+      "w": 360,
+      "h": 56,
+      "component": "hauptleiste",
+      "color": "surface",
+      "items": [
+        "Woche",
+        "Fahrten",
+        "Schichten",
+        "Einstellungen"
+      ],
+      "data": "Reiter aus MainViewModel.NavItems",
+      "action": "Wechselt die Hauptseite",
+      "note": "Gewählt: Woche. Gewählter Reiter in accent mit kurzem Balken oben."
+    },
+    {
+      "id": "inhalt",
+      "type": "container",
+      "x": 0,
+      "y": 48,
+      "w": 360,
+      "h": 632,
+      "layout": "column",
+      "scroll": "vertical",
+      "gap": "m"
+    },
+    {
+      "id": "update",
+      "type": "card",
+      "x": 0,
+      "y": 48,
+      "w": 360,
+      "h": 128,
+      "parent": "inhalt",
+      "color": "accent-soft",
+      "visible": false,
+      "layout": "column",
+      "text": "Version 0.6.0 ist da.",
+      "data": "UpdateController: BannerText, NotesText",
+      "note": "Update-Hinweis über jeder Hauptseite; Notizen höchstens 3 Zeilen; X blendet aus."
+    },
+    {
+      "id": "update-schliessen",
+      "type": "button",
+      "x": 320,
+      "y": 56,
+      "w": 32,
+      "h": 32,
+      "parent": "update",
+      "icon": "Kreuz",
+      "visible": false,
+      "action": "Blendet den Hinweis aus"
+    },
+    {
+      "id": "update-fortschritt",
+      "type": "progress",
+      "x": 16,
+      "y": 104,
+      "w": 328,
+      "h": 8,
+      "parent": "update",
+      "color": "accent",
+      "visible": false
+    },
+    {
+      "id": "update-jetzt",
+      "type": "button",
+      "x": 16,
+      "y": 128,
+      "w": 328,
+      "h": 40,
+      "parent": "update",
+      "text": "Jetzt aktualisieren",
+      "color": "accent",
+      "visible": false,
+      "action": "Lädt das Update von GitHub und startet die Installation"
+    },
+    {
+      "id": "wochenwahl",
+      "type": "tabs",
+      "x": 16,
+      "y": 64,
+      "w": 328,
+      "h": 40,
+      "parent": "inhalt",
+      "color": "surface-alt",
+      "items": [
+        "Diese Woche",
+        "Nächste Woche"
+      ],
+      "action": "Wechselt zwischen dieser und nächster Woche"
+    },
+    {
+      "id": "wochentitel",
+      "type": "text",
+      "x": 16,
+      "y": 112,
+      "w": 328,
+      "h": 32,
+      "parent": "inhalt",
+      "text": "Diese Woche",
+      "textStyle": "h2"
+    },
+    {
+      "id": "wochenzeit",
+      "type": "text",
+      "x": 16,
+      "y": 144,
+      "w": 328,
+      "h": 16,
+      "parent": "inhalt",
+      "text": "Woche vom 21.12. bis 27.12.26",
+      "textStyle": "caption",
+      "color": "muted"
+    },
+    {
+      "id": "leer",
+      "type": "card",
+      "x": 16,
+      "y": 176,
+      "w": 328,
+      "h": 160,
+      "parent": "inhalt",
+      "visible": false,
+      "text": "Noch keine Schicht",
+      "icon": "Teilen",
+      "note": "Erklärt: im DB Navigator „Teilen“ und KackZug wählen."
+    },
+    {
+      "id": "pruefen",
+      "type": "button",
+      "x": 16,
+      "y": 176,
+      "w": 328,
+      "h": 48,
+      "parent": "inhalt",
+      "text": "Jetzt prüfen (heute und morgen)",
+      "icon": "Neu laden",
+      "color": "accent",
+      "action": "Prüft heute und morgen live bei bahn.de"
+    },
+    {
+      "id": "prueft",
+      "type": "progress",
+      "x": 16,
+      "y": 232,
+      "w": 328,
+      "h": 8,
+      "parent": "inhalt",
+      "color": "accent",
+      "visible": false
+    },
+    {
+      "id": "tage",
+      "type": "list",
+      "x": 16,
+      "y": 232,
+      "w": 328,
+      "h": 424,
+      "parent": "inhalt",
+      "layout": "column",
+      "gap": "m",
+      "scroll": "none",
+      "data": "WeekViewModel.Days (7 Tage der gewählten Woche)"
+    },
+    {
+      "id": "tag",
+      "type": "card",
+      "x": 16,
+      "y": 232,
+      "w": 328,
+      "h": 168,
+      "parent": "tage",
+      "component": "tageszeile",
+      "repeat": 7,
+      "color": "surface-alt",
+      "note": "Farbstreifen links in der Schichtfarbe; Tag und Datum; Schicht-Auswahl; Hin/Rück-Schalter mit Live-Abzeichen und „geprüft hh:mm“."
+    },
+    {
+      "id": "tag-schicht",
+      "type": "select",
+      "x": 88,
+      "y": 248,
+      "w": 128,
+      "h": 32,
+      "parent": "tag",
+      "items": [
+        "frei",
+        "Frühdienst",
+        "Spätdienst"
+      ],
+      "color": "shift-1",
+      "data": "Schichten aus Schichten-Seite",
+      "action": "Setzt die Schicht des Tages"
+    },
+    {
+      "id": "tag-details",
+      "type": "button",
+      "x": 248,
+      "y": 248,
+      "w": 88,
+      "h": 32,
+      "parent": "tag",
+      "text": "Details",
+      "icon": "Pfeil rechts",
+      "color": "accent-ink",
+      "action": "Öffnet die Detailansicht des Tages"
+    },
+    {
+      "id": "tag-hin",
+      "type": "switch",
+      "x": 88,
+      "y": 296,
+      "w": 112,
+      "h": 40,
+      "parent": "tag",
+      "text": "Hin 05:42",
+      "action": "Schaltet die Hinfahrt an diesem Tag an oder aus"
+    },
+    {
+      "id": "tag-hin-status",
+      "type": "badge",
+      "x": 288,
+      "y": 304,
+      "w": 48,
+      "h": 24,
+      "parent": "tag",
+      "text": "?",
+      "color": "unknown",
+      "data": "Letzter Live-Stand (StatusBadge)",
+      "note": "Farben: ok, late, cancel, unknown; Text z. B. „+8 min“."
+    },
+    {
+      "id": "tag-rueck",
+      "type": "switch",
+      "x": 88,
+      "y": 352,
+      "w": 112,
+      "h": 40,
+      "parent": "tag",
+      "text": "Rück 14:48",
+      "action": "Schaltet die Rückfahrt an diesem Tag an oder aus"
+    },
+    {
+      "id": "tag-rueck-status",
+      "type": "badge",
+      "x": 288,
+      "y": 360,
+      "w": 48,
+      "h": 24,
+      "parent": "tag",
+      "text": "?",
+      "color": "unknown"
+    },
+    {
+      "id": "mehrere",
+      "type": "button",
+      "x": 16,
+      "y": 632,
+      "w": 328,
+      "h": 40,
+      "parent": "inhalt",
+      "text": "Mehrere Tage setzen",
+      "icon": "Kalender",
+      "action": "Schaltet Markieren ein: Häkchen an jedem Tag, Leiste unten"
+    },
+    {
+      "id": "sammelleiste",
+      "type": "card",
+      "x": 0,
+      "y": 528,
+      "w": 360,
+      "h": 152,
+      "color": "surface",
+      "visible": false,
+      "layout": "column",
+      "note": "Leiste unten über der Hauptleiste, solange markiert wird."
+    },
+    {
+      "id": "sammel-text",
+      "type": "text",
+      "x": 16,
+      "y": 544,
+      "w": 328,
+      "h": 16,
+      "parent": "sammelleiste",
+      "visible": false,
+      "text": "Markierte Tage bekommen diese Schicht:",
+      "textStyle": "caption"
+    },
+    {
+      "id": "sammel-schicht",
+      "type": "select",
+      "x": 16,
+      "y": 568,
+      "w": 328,
+      "h": 40,
+      "parent": "sammelleiste",
+      "visible": false,
+      "items": [
+        "frei",
+        "Frühdienst",
+        "Spätdienst"
+      ]
+    },
+    {
+      "id": "sammel-abbrechen",
+      "type": "button",
+      "x": 16,
+      "y": 624,
+      "w": 160,
+      "h": 40,
+      "parent": "sammelleiste",
+      "visible": false,
+      "text": "Abbrechen"
+    },
+    {
+      "id": "sammel-uebernehmen",
+      "type": "button",
+      "x": 184,
+      "y": 624,
+      "w": 160,
+      "h": 40,
+      "parent": "sammelleiste",
+      "visible": false,
+      "text": "Übernehmen",
+      "color": "accent",
+      "action": "Setzt die Schicht auf alle markierten Tage"
+    },
+    {
+      "id": "toast",
+      "type": "badge",
+      "x": 16,
+      "y": 592,
+      "w": 328,
+      "h": 48,
+      "color": "text",
+      "visible": false,
+      "text": "3 Tage auf „Frühdienst“ gesetzt.",
+      "note": "Kurze Meldung unten, Text in background-Farbe, verschwindet von selbst."
+    }
+  ],
+  "states": [
+    {
+      "id": "leer",
+      "name": "Noch keine Schicht",
+      "note": "",
+      "changes": [
+        {
+          "element": "leer",
+          "visible": true
+        },
+        {
+          "element": "pruefen",
+          "visible": false
+        },
+        {
+          "element": "tage",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "prueft",
+      "name": "Prüft gerade",
+      "note": "",
+      "changes": [
+        {
+          "element": "prueft",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "naechste",
+      "name": "Nächste Woche",
+      "note": "Nur heute/künftige Tage sind änderbar; nächste Woche ist ganz änderbar.",
+      "changes": [
+        {
+          "element": "wochentitel",
+          "text": "Nächste Woche"
+        },
+        {
+          "element": "wochenzeit",
+          "text": "Woche vom 28.12. bis 03.01.27"
+        }
+      ]
+    },
+    {
+      "id": "markieren",
+      "name": "Mehrere Tage setzen",
+      "note": "Jeder änderbare Tag zeigt ein Häkchen zum Markieren.",
+      "changes": [
+        {
+          "element": "mehrere",
+          "visible": false
+        },
+        {
+          "element": "sammelleiste",
+          "visible": true
+        },
+        {
+          "element": "sammel-text",
+          "visible": true
+        },
+        {
+          "element": "sammel-schicht",
+          "visible": true
+        },
+        {
+          "element": "sammel-abbrechen",
+          "visible": true
+        },
+        {
+          "element": "sammel-uebernehmen",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "update",
+      "name": "Update verfügbar",
+      "note": "",
+      "changes": [
+        {
+          "element": "update",
+          "visible": true
+        },
+        {
+          "element": "update-schliessen",
+          "visible": true
+        },
+        {
+          "element": "update-jetzt",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "update-laedt",
+      "name": "Update lädt",
+      "note": "Statt des Knopfs ein Fortschrittsbalken; auf Android ggf. erst die Erlaubnis „Apps installieren“.",
+      "changes": [
+        {
+          "element": "update",
+          "visible": true
+        },
+        {
+          "element": "update-fortschritt",
+          "visible": true
+        },
+        {
+          "element": "update-schliessen",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "toast",
+      "name": "Meldung",
+      "note": "",
+      "changes": [
+        {
+          "element": "toast",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "background": {
+    "image": "bilder/woche-week-checked.png",
+    "source": "Bildschirmfoto der Desktop-Fassung, Screenshot-Tour mit Beispieldaten",
+    "opacity": 0.6
+  }
+}

@@ -1,0 +1,706 @@
+{
+  "format": "bauplan/1",
+  "revision": 8,
+  "note": "KackZug: Android-App für Pendler. Schichten mit fester Hin- und Rückverbindung aus dem DB Navigator, Wochenplan, Einzelfahrten; prüft im Hintergrund bei bahn.de und meldet laut Ausfall, Verspätung, Gleiswechsel und gefährdete Anschlüsse. Kein Konto, keine eigene Server-Seite; Daten bleiben als JSON auf dem Gerät. Desktop-Fassung nur zum Entwickeln (gleiche Oberfläche, 400×820). Sprachen de/en, Design hell/dunkel, Akzentfarbe wählbar.",
+  "start": "woche",
+  "pages": [
+    "woche",
+    "fahrt-detail",
+    "fahrten",
+    "schichten",
+    "schicht-editor",
+    "einstellungen",
+    "tutorial",
+    "import",
+    "von-hand",
+    "rueckfrage",
+    "alarm",
+    "benachrichtigung"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "colors": [
+    {
+      "role": "surface-alt",
+      "note": "Zweite Fläche: Segmentleisten, Tageskarten, weiche Kästen (AppSurfaceAltBrush)"
+    },
+    {
+      "role": "accent-ink",
+      "note": "Akzent als Schrift/Link, lesbar auf Fläche (AppAccentInkBrush)"
+    },
+    {
+      "role": "accent-soft",
+      "note": "Zarte Akzentfläche: Update-Hinweis, gewählte Kachel (AppAccentSoftBrush)"
+    },
+    {
+      "role": "accent-pressed",
+      "note": "Akzent gedrückt (AppAccentPressedBrush)"
+    },
+    {
+      "role": "focus",
+      "note": "Fokusrahmen (AppFocusBrush)"
+    },
+    {
+      "role": "disabled",
+      "note": "Gesperrte Schrift (AppDisabledBrush)"
+    },
+    {
+      "role": "ok",
+      "note": "Pünktlich / erlaubt, Fläche (AppOkBrush); Schrift darauf AppOnOkBrush"
+    },
+    {
+      "role": "ok-ink",
+      "note": "Pünktlich als Schrift (AppOkInkBrush)"
+    },
+    {
+      "role": "late",
+      "note": "Verspätet, Fläche in Bahn-Gelb (AppLateBrush); Schrift darauf AppOnLateBrush"
+    },
+    {
+      "role": "late-ink",
+      "note": "Verspätung/Hinweis als Schrift (AppLateInkBrush)"
+    },
+    {
+      "role": "late-soft",
+      "note": "Zarte Verspätungsfläche (AppLateSoftBrush)"
+    },
+    {
+      "role": "cancel",
+      "note": "Ausfall/fehlt, Fläche (AppCancelBrush); Schrift darauf AppOnCancelBrush"
+    },
+    {
+      "role": "cancel-ink",
+      "note": "Ausfall/Löschen als Schrift (AppCancelInkBrush)"
+    },
+    {
+      "role": "cancel-soft",
+      "note": "Zarte Ausfallfläche (AppCancelSoftBrush)"
+    },
+    {
+      "role": "unknown",
+      "note": "Noch nicht geprüft, Fläche (AppUnknownBrush); Schrift darauf AppOnUnknownBrush"
+    },
+    {
+      "role": "overlay",
+      "note": "Abdunkeln hinter Dialog und Blatt (AppOverlayBrush)"
+    },
+    {
+      "role": "shift-1",
+      "note": "Schichtfarbe 1, Blau (Shift1Brush); Schrift darauf AppOnShiftBrush"
+    },
+    {
+      "role": "shift-2",
+      "note": "Schichtfarbe 2, Violett (Shift2Brush)"
+    },
+    {
+      "role": "shift-3",
+      "note": "Schichtfarbe 3, Petrol (Shift3Brush)"
+    },
+    {
+      "role": "shift-4",
+      "note": "Schichtfarbe 4, Pink (Shift4Brush)"
+    },
+    {
+      "role": "shift-5",
+      "note": "Schichtfarbe 5, Braun (Shift5Brush)"
+    },
+    {
+      "role": "shift-6",
+      "note": "Schichtfarbe 6, Grau (Shift6Brush)"
+    }
+  ],
+  "components": [
+    {
+      "id": "kopfzeile",
+      "name": "Kopfzeile",
+      "source": "src/KackZug.App/Views/MainView.axaml",
+      "note": "Logo und Schriftzug KackZug; auf jeder Hauptseite."
+    },
+    {
+      "id": "hauptleiste",
+      "name": "Hauptleiste",
+      "source": "src/KackZug.App/Views/MainView.axaml",
+      "note": "Vier Reiter mit Symbol: Woche, Fahrten, Schichten, Einstellungen."
+    },
+    {
+      "id": "tageszeile",
+      "name": "Tageszeile",
+      "source": "src/KackZug.App/Views/WeekView.axaml",
+      "note": "Ein Tag der Woche: Streifen, Tag/Datum, Schicht-Auswahl, Details, Hin/Rück mit Live-Abzeichen."
+    },
+    {
+      "id": "fahrtkarte",
+      "name": "Fahrtkarte (Detail)",
+      "source": "src/KackZug.App/Themes/Templates.axaml",
+      "note": "TripDetailTemplate: große Zeit, Abzeichen, Teilstrecken mit Live-Stand, Navigator-Knopf."
+    },
+    {
+      "id": "teilstrecke",
+      "name": "Teilstrecke",
+      "source": "src/KackZug.App/Themes/Templates.axaml",
+      "note": "LegTemplate/DetailLegTemplate: Zeiten, Schiene mit Haltepunkten, Bahnhöfe, Linie, Gleis/Zug."
+    },
+    {
+      "id": "einzelfahrtkarte",
+      "name": "Einzelfahrt-Karte",
+      "source": "src/KackZug.App/Views/TripsView.axaml",
+      "note": "Kicker, Name, Datum, Zeiten, Strecke, Abzeichen, Details, Navigator, Löschen."
+    },
+    {
+      "id": "schichtkarte",
+      "name": "Schicht-Karte",
+      "source": "src/KackZug.App/Views/ShiftsView.axaml",
+      "note": "Name als farbiges Schild, Hin- und Rückverbindung als Text."
+    },
+    {
+      "id": "verbindungskarte",
+      "name": "Verbindungskarte",
+      "source": "src/KackZug.App/Views/ShiftsView.axaml",
+      "note": "ConnectionCardTemplate: Richtung, Entfernen, Teilstrecken oder Hinweis „Noch keine Verbindung“."
+    },
+    {
+      "id": "einstellungsgruppe",
+      "name": "Einstellungsgruppe",
+      "source": "src/KackZug.App/Views/SettingsView.axaml",
+      "note": "Karte mit Zeilen (Klasse group/setting), Trennlinien zwischen den Zeilen."
+    },
+    {
+      "id": "einstellungszeile",
+      "name": "Einstellungszeile",
+      "source": "src/KackZug.App/Views/SettingsView.axaml",
+      "note": "Titel, Hinweis in caption, rechts Schalter/Feld/Abzeichen."
+    },
+    {
+      "id": "teilstrecke-eingabe",
+      "name": "Teilstrecke von Hand",
+      "source": "src/KackZug.App/Views/ManualEntryView.axaml",
+      "note": "Von/Nach mit Suche, Abfahrt, Ankunft, Linie, Zugnummer."
+    },
+    {
+      "id": "haltestellensuche",
+      "name": "Haltestellensuche",
+      "source": "src/KackZug.App/Views/ManualEntryView.axaml",
+      "note": "StationPickerTemplate: Suchfeld, Suchen, Treffer; gewählt: Name mit „Ändern“."
+    }
+  ],
+  "links": [
+    {
+      "id": "l1",
+      "from": {
+        "page": "woche",
+        "element": "hauptleiste"
+      },
+      "to": {
+        "page": "fahrten"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Hauptleiste auf jeder Hauptseite gleich."
+    },
+    {
+      "id": "l2",
+      "from": {
+        "page": "woche",
+        "element": "hauptleiste"
+      },
+      "to": {
+        "page": "schichten"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Hauptleiste auf jeder Hauptseite gleich."
+    },
+    {
+      "id": "l3",
+      "from": {
+        "page": "woche",
+        "element": "hauptleiste"
+      },
+      "to": {
+        "page": "einstellungen"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Hauptleiste auf jeder Hauptseite gleich."
+    },
+    {
+      "id": "l4",
+      "from": {
+        "page": "fahrten",
+        "element": "hauptleiste"
+      },
+      "to": {
+        "page": "woche"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Hauptleiste auf jeder Hauptseite gleich."
+    },
+    {
+      "id": "l5",
+      "from": {
+        "page": "schichten",
+        "element": "hauptleiste"
+      },
+      "to": {
+        "page": "woche"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Hauptleiste auf jeder Hauptseite gleich."
+    },
+    {
+      "id": "l6",
+      "from": {
+        "page": "einstellungen",
+        "element": "hauptleiste"
+      },
+      "to": {
+        "page": "woche"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Hauptleiste auf jeder Hauptseite gleich."
+    },
+    {
+      "id": "l7",
+      "from": {
+        "page": "woche",
+        "element": "tag-details"
+      },
+      "to": {
+        "page": "fahrt-detail"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l8",
+      "from": {
+        "page": "woche",
+        "element": "mehrere"
+      },
+      "to": {
+        "page": "woche",
+        "state": "markieren"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l9",
+      "from": {
+        "page": "woche",
+        "element": "sammel-uebernehmen"
+      },
+      "to": {
+        "page": "woche",
+        "state": "toast"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l10",
+      "from": {
+        "page": "woche",
+        "element": "pruefen"
+      },
+      "to": {
+        "page": "woche",
+        "state": "prueft"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l11",
+      "from": {
+        "page": "woche",
+        "element": "wochenwahl"
+      },
+      "to": {
+        "page": "woche",
+        "state": "naechste"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l12",
+      "from": {
+        "page": "fahrt-detail",
+        "element": "zurueck"
+      },
+      "to": {
+        "page": "woche"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Zur Woche oder zu den Fahrten, je nach Herkunft; auch Zurück-Taste."
+    },
+    {
+      "id": "l13",
+      "from": {
+        "page": "fahrt-detail",
+        "element": "navigator"
+      },
+      "to": {
+        "page": "fahrt-detail",
+        "state": "navigator"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l14",
+      "from": {
+        "page": "fahrten",
+        "element": "fahrt-details"
+      },
+      "to": {
+        "page": "fahrt-detail"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l15",
+      "from": {
+        "page": "fahrten",
+        "element": "fahrt-loeschen"
+      },
+      "to": {
+        "page": "rueckfrage",
+        "state": "fahrt"
+      },
+      "trigger": "tap",
+      "transition": "fade",
+      "note": ""
+    },
+    {
+      "id": "l16",
+      "from": {
+        "page": "fahrten",
+        "element": "hand"
+      },
+      "to": {
+        "page": "von-hand"
+      },
+      "trigger": "tap",
+      "transition": "slide",
+      "note": ""
+    },
+    {
+      "id": "l17",
+      "from": {
+        "page": "schichten",
+        "element": "schicht"
+      },
+      "to": {
+        "page": "schicht-editor"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l18",
+      "from": {
+        "page": "schichten",
+        "element": "neu"
+      },
+      "to": {
+        "page": "schicht-editor",
+        "state": "neu"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l19",
+      "from": {
+        "page": "schichten",
+        "element": "hand"
+      },
+      "to": {
+        "page": "von-hand"
+      },
+      "trigger": "tap",
+      "transition": "slide",
+      "note": ""
+    },
+    {
+      "id": "l20",
+      "from": {
+        "page": "schicht-editor",
+        "element": "speichern"
+      },
+      "to": {
+        "page": "schichten"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Mit Meldung „Gespeichert. Ich pass auf.“"
+    },
+    {
+      "id": "l21",
+      "from": {
+        "page": "schicht-editor",
+        "element": "abbrechen"
+      },
+      "to": {
+        "page": "schichten"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l22",
+      "from": {
+        "page": "schicht-editor",
+        "element": "loeschen"
+      },
+      "to": {
+        "page": "rueckfrage"
+      },
+      "trigger": "tap",
+      "transition": "fade",
+      "note": ""
+    },
+    {
+      "id": "l23",
+      "from": {
+        "page": "rueckfrage",
+        "element": "abbrechen"
+      },
+      "to": {
+        "page": "schichten"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Zurück, wo der Dialog geöffnet wurde."
+    },
+    {
+      "id": "l24",
+      "from": {
+        "page": "rueckfrage",
+        "element": "bestaetigen"
+      },
+      "to": {
+        "page": "schichten"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Nach dem Löschen: Liste mit Meldung."
+    },
+    {
+      "id": "l25",
+      "from": {
+        "page": "einstellungen",
+        "element": "tutorial"
+      },
+      "to": {
+        "page": "tutorial"
+      },
+      "trigger": "tap",
+      "transition": "fade",
+      "note": ""
+    },
+    {
+      "id": "l26",
+      "from": {
+        "page": "tutorial",
+        "element": "los"
+      },
+      "to": {
+        "page": "woche"
+      },
+      "trigger": "tap",
+      "transition": "fade",
+      "note": ""
+    },
+    {
+      "id": "l27",
+      "from": {
+        "page": "tutorial",
+        "element": "zu-einstellungen"
+      },
+      "to": {
+        "page": "einstellungen"
+      },
+      "trigger": "tap",
+      "transition": "fade",
+      "note": ""
+    },
+    {
+      "id": "l28",
+      "from": {
+        "page": "tutorial",
+        "element": "ueberspringen"
+      },
+      "to": {
+        "page": "woche"
+      },
+      "trigger": "tap",
+      "transition": "fade",
+      "note": ""
+    },
+    {
+      "id": "l29",
+      "from": {
+        "page": "woche",
+        "element": "kopfzeile"
+      },
+      "to": {
+        "page": "tutorial"
+      },
+      "trigger": "auto",
+      "transition": "fade",
+      "note": "Beim ersten Start und nach einem Update erscheint die Kurzanleitung von selbst."
+    },
+    {
+      "id": "l30",
+      "from": {
+        "page": "woche",
+        "element": "kopfzeile"
+      },
+      "to": {
+        "page": "import"
+      },
+      "trigger": "auto",
+      "transition": "slide",
+      "note": "Teilen aus dem DB Navigator öffnet das Import-Blatt über der aktuellen Seite."
+    },
+    {
+      "id": "l31",
+      "from": {
+        "page": "import",
+        "element": "fehler-hand"
+      },
+      "to": {
+        "page": "von-hand"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l32",
+      "from": {
+        "page": "import",
+        "element": "aendern"
+      },
+      "to": {
+        "page": "von-hand"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l33",
+      "from": {
+        "page": "import",
+        "element": "speichern"
+      },
+      "to": {
+        "page": "schichten"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Bei Einzelfahrt: zu den Fahrten."
+    },
+    {
+      "id": "l34",
+      "from": {
+        "page": "import",
+        "element": "abbrechen"
+      },
+      "to": {
+        "page": "woche"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Schließt das Blatt; dahinter die vorige Seite."
+    },
+    {
+      "id": "l35",
+      "from": {
+        "page": "von-hand",
+        "element": "weiter"
+      },
+      "to": {
+        "page": "import",
+        "state": "von-hand"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l36",
+      "from": {
+        "page": "von-hand",
+        "element": "abbrechen"
+      },
+      "to": {
+        "page": "woche"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Schließt das Blatt."
+    },
+    {
+      "id": "l37",
+      "from": {
+        "page": "von-hand",
+        "element": "von-suchen"
+      },
+      "to": {
+        "page": "von-hand",
+        "state": "treffer"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": ""
+    },
+    {
+      "id": "l38",
+      "from": {
+        "page": "benachrichtigung",
+        "element": "knoepfe"
+      },
+      "to": {
+        "page": "fahrt-detail"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Tippen auf die Meldung öffnet die App."
+    },
+    {
+      "id": "l39",
+      "from": {
+        "page": "alarm",
+        "element": "gesehen"
+      },
+      "to": {
+        "page": "woche"
+      },
+      "trigger": "tap",
+      "transition": "none",
+      "note": "Schließt den Alarm; die App bleibt, wo sie war."
+    }
+  ]
+}

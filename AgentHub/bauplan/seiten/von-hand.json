@@ -1,0 +1,269 @@
+{
+  "format": "bauplan/1",
+  "id": "von-hand",
+  "title": "Verbindung von Hand",
+  "note": "Im selben Blatt wie der Import, wenn Teilen nicht klappt (Knopf auf Schichten/Fahrten oder nach Lesefehler). Je Teilstrecke: Von/Nach mit Haltestellensuche bei bahn.de, Abfahrt, Ankunft, Linie, Zugnummer. Fußwege ergänzt KackZug selbst. „Weiter“ führt zur Zuordnung (Import, bereit).",
+  "kind": "sheet",
+  "group": "App",
+  "frame": {
+    "device": "phone",
+    "width": 360,
+    "height": 736
+  },
+  "elements": [
+    {
+      "id": "abdunkeln",
+      "type": "container",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 736,
+      "color": "overlay",
+      "layout": "column"
+    },
+    {
+      "id": "blatt",
+      "type": "card",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 736,
+      "parent": "abdunkeln",
+      "color": "surface",
+      "layout": "column",
+      "scroll": "vertical",
+      "gap": "l"
+    },
+    {
+      "id": "titel",
+      "type": "text",
+      "x": 16,
+      "y": 32,
+      "w": 328,
+      "h": 24,
+      "parent": "blatt",
+      "text": "Verbindung von Hand",
+      "textStyle": "title"
+    },
+    {
+      "id": "intro",
+      "type": "text",
+      "x": 16,
+      "y": 56,
+      "w": 328,
+      "h": 40,
+      "parent": "blatt",
+      "color": "muted",
+      "text": "Pro Zug, Bus oder Bahn eine Teilstrecke. Fußwege beim Umsteigen ergänzt KackZug selbst."
+    },
+    {
+      "id": "strecken",
+      "type": "list",
+      "x": 16,
+      "y": 104,
+      "w": 328,
+      "h": 400,
+      "parent": "blatt",
+      "layout": "column",
+      "gap": "m",
+      "data": "ManualEntryViewModel.Legs"
+    },
+    {
+      "id": "strecke",
+      "type": "card",
+      "x": 16,
+      "y": 104,
+      "w": 328,
+      "h": 400,
+      "parent": "strecken",
+      "component": "teilstrecke-eingabe",
+      "color": "surface-alt",
+      "layout": "column",
+      "note": "„Entfernen“ ab der zweiten Teilstrecke."
+    },
+    {
+      "id": "strecke-titel",
+      "type": "text",
+      "x": 32,
+      "y": 120,
+      "w": 200,
+      "h": 16,
+      "parent": "strecke",
+      "text": "Teilstrecke 1",
+      "textStyle": "small"
+    },
+    {
+      "id": "von",
+      "type": "input",
+      "x": 32,
+      "y": 160,
+      "w": 200,
+      "h": 40,
+      "parent": "strecke",
+      "data": "Bahnhof oder Haltestelle",
+      "component": "haltestellensuche",
+      "note": "Suchfeld mit „Suchen“, Ergebnisliste; nach Wahl Name mit „Ändern“."
+    },
+    {
+      "id": "von-suchen",
+      "type": "button",
+      "x": 240,
+      "y": 160,
+      "w": 88,
+      "h": 40,
+      "parent": "strecke",
+      "text": "Suchen",
+      "action": "Sucht Haltestellen bei bahn.de"
+    },
+    {
+      "id": "treffer",
+      "type": "list",
+      "x": 32,
+      "y": 208,
+      "w": 296,
+      "h": 88,
+      "parent": "strecke",
+      "visible": false,
+      "layout": "column",
+      "items": [
+        "Musterstadt Hbf",
+        "Musterstadt Süd"
+      ]
+    },
+    {
+      "id": "nach",
+      "type": "input",
+      "x": 32,
+      "y": 312,
+      "w": 200,
+      "h": 40,
+      "parent": "strecke",
+      "data": "Bahnhof oder Haltestelle",
+      "component": "haltestellensuche"
+    },
+    {
+      "id": "nach-suchen",
+      "type": "button",
+      "x": 240,
+      "y": 312,
+      "w": 88,
+      "h": 40,
+      "parent": "strecke",
+      "text": "Suchen"
+    },
+    {
+      "id": "abfahrt",
+      "type": "input",
+      "x": 32,
+      "y": 376,
+      "w": 136,
+      "h": 40,
+      "parent": "strecke",
+      "text": "06:42"
+    },
+    {
+      "id": "ankunft",
+      "type": "input",
+      "x": 184,
+      "y": 376,
+      "w": 136,
+      "h": 40,
+      "parent": "strecke",
+      "text": "07:10"
+    },
+    {
+      "id": "linie",
+      "type": "input",
+      "x": 32,
+      "y": 440,
+      "w": 136,
+      "h": 40,
+      "parent": "strecke",
+      "text": "RE 1, Bus 11"
+    },
+    {
+      "id": "zugnummer",
+      "type": "input",
+      "x": 184,
+      "y": 440,
+      "w": 136,
+      "h": 40,
+      "parent": "strecke",
+      "text": "4711"
+    },
+    {
+      "id": "umstieg",
+      "type": "button",
+      "x": 16,
+      "y": 520,
+      "w": 328,
+      "h": 48,
+      "parent": "blatt",
+      "text": "Umstieg: weitere Teilstrecke",
+      "icon": "Plus"
+    },
+    {
+      "id": "fehler",
+      "type": "text",
+      "x": 16,
+      "y": 576,
+      "w": 328,
+      "h": 24,
+      "parent": "blatt",
+      "visible": false,
+      "color": "cancel-ink",
+      "text": "Abfahrt fehlt bei Teilstrecke 1."
+    },
+    {
+      "id": "weiter",
+      "type": "button",
+      "x": 16,
+      "y": 608,
+      "w": 328,
+      "h": 48,
+      "parent": "blatt",
+      "text": "Weiter",
+      "color": "accent",
+      "action": "Baut die Verbindung und zeigt die Zuordnung"
+    },
+    {
+      "id": "abbrechen",
+      "type": "button",
+      "x": 16,
+      "y": 664,
+      "w": 328,
+      "h": 48,
+      "parent": "blatt",
+      "text": "Abbrechen"
+    }
+  ],
+  "states": [
+    {
+      "id": "treffer",
+      "name": "Suchergebnisse",
+      "note": "",
+      "changes": [
+        {
+          "element": "treffer",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "fehler",
+      "name": "Eingabe unvollständig",
+      "note": "",
+      "changes": [
+        {
+          "element": "fehler",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "background": {
+    "image": "bilder/von-hand-manual-empty.png",
+    "source": "Bildschirmfoto der Desktop-Fassung, Screenshot-Tour mit Beispieldaten",
+    "opacity": 0.6
+  }
+}

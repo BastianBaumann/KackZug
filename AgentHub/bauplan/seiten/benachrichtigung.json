@@ -1,0 +1,73 @@
+{
+  "format": "bauplan/1",
+  "id": "benachrichtigung",
+  "title": "Benachrichtigung",
+  "note": "Nur Android: Meldung in der Leiste (Kanäle Störung, Störung bei Nicht stören, leise, Info). Bei Störung mit Knöpfen; Tippen öffnet die App. Abend-Check „alles im Plan“ als Info ohne Knöpfe.",
+  "kind": "tray",
+  "group": "Android",
+  "frame": {
+    "device": "phone",
+    "width": 360,
+    "height": 176
+  },
+  "elements": [
+    {
+      "id": "meldung",
+      "type": "card",
+      "x": 8,
+      "y": 16,
+      "w": 344,
+      "h": 136,
+      "color": "surface",
+      "layout": "column"
+    },
+    {
+      "id": "app",
+      "type": "text",
+      "x": 24,
+      "y": 24,
+      "w": 312,
+      "h": 16,
+      "parent": "meldung",
+      "text": "KackZug · jetzt",
+      "textStyle": "caption",
+      "color": "muted"
+    },
+    {
+      "id": "titel",
+      "type": "text",
+      "x": 24,
+      "y": 48,
+      "w": 312,
+      "h": 24,
+      "parent": "meldung",
+      "text": "Hinfahrt: RE7 +8 min",
+      "textStyle": "title"
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "x": 24,
+      "y": 72,
+      "w": 312,
+      "h": 24,
+      "parent": "meldung",
+      "text": "Anschluss in Beispielhausen knapp."
+    },
+    {
+      "id": "knoepfe",
+      "type": "menu",
+      "x": 24,
+      "y": 104,
+      "w": 312,
+      "h": 40,
+      "parent": "meldung",
+      "items": [
+        "Gesehen",
+        "Im DB Navigator öffnen"
+      ],
+      "action": "Gesehen: stoppt Wiederholung; Navigator: öffnet die Verbindung"
+    }
+  ],
+  "states": []
+}
