@@ -1,0 +1,364 @@
+{
+  "format": "bauplan/1",
+  "id": "fahrt-detail",
+  "title": "Detail eines Tages oder einer Einzelfahrt",
+  "note": "Ersetzt die Liste auf „Woche“ oder „Fahrten“ (gleiche Vorlage TripDetailTemplate). Je Fahrt eine Karte: große Abfahrtszeit (durchgestrichen bei Ausfall), Abzeichen, „jetzt hh:mm“, Teilstrecken mit Live-Stand, Hinweise (Umstieg gefährdet), „Gerade geprüft“, Knopf zum DB Navigator. Zurück-Taste von Android schließt die Ansicht.",
+  "kind": "screen",
+  "group": "App",
+  "frame": {
+    "device": "phone",
+    "width": 360,
+    "height": 736
+  },
+  "elements": [
+    {
+      "id": "kopfzeile",
+      "type": "card",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 48,
+      "component": "kopfzeile",
+      "color": "surface",
+      "layout": "row",
+      "gap": "s"
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "x": 16,
+      "y": 8,
+      "w": 32,
+      "h": 32,
+      "parent": "kopfzeile",
+      "text": "Logo: Zug mit Gesicht auf orangem Grund"
+    },
+    {
+      "id": "marke",
+      "type": "text",
+      "x": 56,
+      "y": 8,
+      "w": 120,
+      "h": 32,
+      "parent": "kopfzeile",
+      "text": "KackZug",
+      "textStyle": "title",
+      "note": "„Kack“ in accent-ink, „Zug“ in text."
+    },
+    {
+      "id": "hauptleiste",
+      "type": "navigation",
+      "x": 0,
+      "y": 680,
+      "w": 360,
+      "h": 56,
+      "component": "hauptleiste",
+      "color": "surface",
+      "items": [
+        "Woche",
+        "Fahrten",
+        "Schichten",
+        "Einstellungen"
+      ],
+      "data": "Reiter aus MainViewModel.NavItems",
+      "action": "Wechselt die Hauptseite",
+      "note": "Gewählt: Woche oder Fahrten. Gewählter Reiter in accent mit kurzem Balken oben."
+    },
+    {
+      "id": "inhalt",
+      "type": "container",
+      "x": 0,
+      "y": 48,
+      "w": 360,
+      "h": 632,
+      "layout": "column",
+      "scroll": "vertical",
+      "gap": "m"
+    },
+    {
+      "id": "zurueck",
+      "type": "button",
+      "x": 16,
+      "y": 80,
+      "w": 160,
+      "h": 24,
+      "parent": "inhalt",
+      "text": "‹ Zurück zur Woche",
+      "color": "accent-ink",
+      "action": "Schließt die Detailansicht",
+      "note": "Bei Einzelfahrten „‹ Zurück zu den Fahrten“."
+    },
+    {
+      "id": "titel",
+      "type": "text",
+      "x": 16,
+      "y": 120,
+      "w": 328,
+      "h": 32,
+      "parent": "inhalt",
+      "text": "Donnerstag, 24.12.",
+      "textStyle": "h2"
+    },
+    {
+      "id": "schicht",
+      "type": "text",
+      "x": 16,
+      "y": 152,
+      "w": 328,
+      "h": 16,
+      "parent": "inhalt",
+      "text": "Frühdienst",
+      "textStyle": "caption"
+    },
+    {
+      "id": "keine",
+      "type": "text",
+      "x": 16,
+      "y": 184,
+      "w": 328,
+      "h": 24,
+      "parent": "inhalt",
+      "visible": false,
+      "color": "muted",
+      "text": "An diesem Tag ist keine Fahrt eingeschaltet."
+    },
+    {
+      "id": "prueft",
+      "type": "progress",
+      "x": 16,
+      "y": 176,
+      "w": 328,
+      "h": 8,
+      "parent": "inhalt",
+      "visible": false,
+      "color": "accent"
+    },
+    {
+      "id": "fahrten",
+      "type": "list",
+      "x": 16,
+      "y": 176,
+      "w": 328,
+      "h": 496,
+      "parent": "inhalt",
+      "layout": "column",
+      "gap": "m",
+      "data": "TripDetailViewModel.Trips (Hin- und Rückfahrt)"
+    },
+    {
+      "id": "fahrt",
+      "type": "card",
+      "x": 16,
+      "y": 176,
+      "w": 328,
+      "h": 496,
+      "parent": "fahrten",
+      "component": "fahrtkarte",
+      "repeat": 2,
+      "layout": "column"
+    },
+    {
+      "id": "fahrt-titel",
+      "type": "text",
+      "x": 32,
+      "y": 192,
+      "w": 296,
+      "h": 24,
+      "parent": "fahrt",
+      "text": "Hinfahrt",
+      "textStyle": "title"
+    },
+    {
+      "id": "grosse-zeit",
+      "type": "text",
+      "x": 32,
+      "y": 224,
+      "w": 120,
+      "h": 48,
+      "parent": "fahrt",
+      "text": "05:42",
+      "textStyle": "h1"
+    },
+    {
+      "id": "abzeichen",
+      "type": "badge",
+      "x": 152,
+      "y": 232,
+      "w": 168,
+      "h": 32,
+      "parent": "fahrt",
+      "text": "+8 · Anschluss knapp",
+      "color": "late"
+    },
+    {
+      "id": "jetzt",
+      "type": "text",
+      "x": 32,
+      "y": 280,
+      "w": 296,
+      "h": 16,
+      "parent": "fahrt",
+      "text": "jetzt 05:50",
+      "color": "late-ink",
+      "textStyle": "small"
+    },
+    {
+      "id": "teilstrecken",
+      "type": "list",
+      "x": 32,
+      "y": 304,
+      "w": 296,
+      "h": 216,
+      "parent": "fahrt",
+      "layout": "column",
+      "data": "LegDetailLine je Teilstrecke"
+    },
+    {
+      "id": "teilstrecke",
+      "type": "container",
+      "x": 32,
+      "y": 304,
+      "w": 296,
+      "h": 88,
+      "parent": "teilstrecken",
+      "component": "teilstrecke",
+      "repeat": 3,
+      "note": "Zeit links, Schiene mit zwei Haltepunkten, Bahnhof; Linie als Kasten, Live-Abzeichen, Gleis/Zug; Fußweg als eigene Zeile mit Symbol."
+    },
+    {
+      "id": "hinweise",
+      "type": "text",
+      "x": 32,
+      "y": 528,
+      "w": 296,
+      "h": 40,
+      "parent": "fahrt",
+      "textStyle": "caption",
+      "text": "Umstieg in Beispielhausen: 0 Min. Puffer – Anschluss gefährdet"
+    },
+    {
+      "id": "geprueft",
+      "type": "text",
+      "x": 32,
+      "y": 576,
+      "w": 296,
+      "h": 16,
+      "parent": "fahrt",
+      "text": "Gerade geprüft",
+      "textStyle": "caption"
+    },
+    {
+      "id": "navigator",
+      "type": "button",
+      "x": 32,
+      "y": 600,
+      "w": 296,
+      "h": 48,
+      "parent": "fahrt",
+      "text": "Im DB Navigator öffnen",
+      "icon": "Zug",
+      "action": "Öffnet die Verbindung im DB Navigator oder im Browser"
+    },
+    {
+      "id": "live",
+      "type": "button",
+      "x": 16,
+      "y": 632,
+      "w": 328,
+      "h": 40,
+      "parent": "inhalt",
+      "visible": false,
+      "text": "Live prüfen",
+      "icon": "Neu laden",
+      "color": "accent",
+      "note": "Unter den Karten, nach unten gescrollt."
+    },
+    {
+      "id": "toast",
+      "type": "badge",
+      "x": 32,
+      "y": 600,
+      "w": 296,
+      "h": 48,
+      "color": "text",
+      "visible": false,
+      "text": "Der DB Navigator ist nicht installiert. Die Verbindung öffnet im Browser."
+    }
+  ],
+  "states": [
+    {
+      "id": "keine",
+      "name": "Keine Fahrt an",
+      "note": "",
+      "changes": [
+        {
+          "element": "keine",
+          "visible": true
+        },
+        {
+          "element": "fahrten",
+          "visible": false
+        },
+        {
+          "element": "live",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "prueft",
+      "name": "Prüft gerade",
+      "note": "",
+      "changes": [
+        {
+          "element": "prueft",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "navigator",
+      "name": "Navigator wird vorbereitet",
+      "note": "",
+      "changes": [
+        {
+          "element": "navigator",
+          "text": "Verbindung wird vorbereitet …",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "ausfall",
+      "name": "Zug fällt aus",
+      "note": "Große Zeit durchgestrichen.",
+      "changes": [
+        {
+          "element": "grosse-zeit",
+          "color": "cancel-ink"
+        },
+        {
+          "element": "abzeichen",
+          "text": "Fällt aus",
+          "color": "cancel"
+        }
+      ]
+    },
+    {
+      "id": "toast",
+      "name": "Meldung",
+      "note": "",
+      "changes": [
+        {
+          "element": "toast",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "background": {
+    "image": "bilder/fahrt-detail-trip-detail.png",
+    "source": "Bildschirmfoto der Desktop-Fassung, Screenshot-Tour mit Beispieldaten",
+    "opacity": 0.6
+  }
+}

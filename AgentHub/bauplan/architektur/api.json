@@ -1,0 +1,117 @@
+{
+  "format": "bauplan/1",
+  "kind": "api",
+  "boxes": [
+    {
+      "id": "orte",
+      "kind": "endpoint",
+      "method": "GET",
+      "path": "/web/api/reiseloesung/orte",
+      "name": "Haltestellen suchen",
+      "x": 40,
+      "y": 40,
+      "input": "suchbegriff, typ=ALL, limit=10",
+      "output": "Orte mit EVA-Nummer",
+      "note": "bahn.de (fremd, ohne Schlüssel); Eingabe von Hand"
+    },
+    {
+      "id": "verbindung",
+      "kind": "endpoint",
+      "method": "GET",
+      "path": "/web/api/angebote/verbindung/{vbid}",
+      "name": "Geteilte Verbindung lesen",
+      "x": 40,
+      "y": 200,
+      "output": "recon-Zeichenkette",
+      "note": "Import"
+    },
+    {
+      "id": "recon",
+      "kind": "endpoint",
+      "method": "POST",
+      "path": "/web/api/angebote/recon",
+      "name": "Verbindung auflösen",
+      "x": 40,
+      "y": 360,
+      "output": "Teilstrecken mit Zeiten, Gleisen",
+      "note": "Import"
+    },
+    {
+      "id": "fahrplan",
+      "kind": "endpoint",
+      "method": "POST",
+      "path": "/web/api/angebote/fahrplan",
+      "name": "Verbindungen suchen",
+      "x": 360,
+      "y": 40,
+      "note": "Prüfung und Alternativen"
+    },
+    {
+      "id": "abfahrten",
+      "kind": "endpoint",
+      "method": "GET",
+      "path": "/web/api/reiseloesung/abfahrten",
+      "name": "Abfahrtstafel",
+      "x": 360,
+      "y": 200,
+      "input": "ortExtId, Zeit",
+      "note": "Live-Stand je Zug"
+    },
+    {
+      "id": "fahrt",
+      "kind": "endpoint",
+      "method": "GET",
+      "path": "/web/api/reiseloesung/fahrt",
+      "name": "Fahrtverlauf",
+      "x": 360,
+      "y": 360,
+      "input": "journeyId",
+      "note": "Live-Stand, Gleis"
+    },
+    {
+      "id": "teilen",
+      "kind": "endpoint",
+      "method": "POST",
+      "path": "/web/api/angebote/verbindung/teilen",
+      "name": "Link für DB Navigator",
+      "x": 680,
+      "y": 40,
+      "output": "vbid",
+      "note": "Knopf „Im DB Navigator öffnen“"
+    },
+    {
+      "id": "releases",
+      "kind": "endpoint",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/releases",
+      "name": "Releases (GitHub)",
+      "x": 680,
+      "y": 200,
+      "input": "per_page",
+      "note": "api.github.com, Update-Prüfung"
+    }
+  ],
+  "lines": [
+    {
+      "id": "a1",
+      "from": "recon",
+      "to": "datenbank:savedconnection",
+      "kind": "writes",
+      "note": "beim Speichern"
+    },
+    {
+      "id": "a2",
+      "from": "abfahrten",
+      "to": "datenbank:checkstate",
+      "kind": "writes",
+      "note": "Prüfergebnis"
+    },
+    {
+      "id": "a3",
+      "from": "fahrt",
+      "to": "datenbank:checkstate",
+      "kind": "writes",
+      "note": ""
+    }
+  ]
+}

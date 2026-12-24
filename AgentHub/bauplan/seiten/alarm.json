@@ -1,0 +1,110 @@
+{
+  "format": "bauplan/1",
+  "id": "alarm",
+  "title": "Alarm (Vollbild)",
+  "note": "Nur Android, eigene Activity (AlarmActivity), kein Avalonia: erscheint über dem Sperrbildschirm bei Ausfall, Verspätung oder gefährdetem Anschluss, mit Ton/Vibration bis „Gesehen“. Pulsierender Block in der Farbe der Schwere. Kein Foto (nur auf dem Gerät).",
+  "kind": "screen",
+  "group": "Android",
+  "frame": {
+    "device": "phone",
+    "width": 360,
+    "height": 736
+  },
+  "elements": [
+    {
+      "id": "grund",
+      "type": "container",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 736,
+      "color": "background",
+      "layout": "column",
+      "gap": "l"
+    },
+    {
+      "id": "kicker",
+      "type": "text",
+      "x": 24,
+      "y": 48,
+      "w": 312,
+      "h": 24,
+      "parent": "grund",
+      "text": "HINFAHRT · FRÜHDIENST",
+      "color": "muted",
+      "textStyle": "small"
+    },
+    {
+      "id": "block",
+      "type": "card",
+      "x": 24,
+      "y": 96,
+      "w": 312,
+      "h": 160,
+      "parent": "grund",
+      "color": "cancel",
+      "layout": "column",
+      "note": "Farbe nach Schwere (cancel/late), pulsiert."
+    },
+    {
+      "id": "schlagzeile",
+      "type": "text",
+      "x": 48,
+      "y": 120,
+      "w": 264,
+      "h": 48,
+      "parent": "block",
+      "text": "Zug fällt aus",
+      "textStyle": "h1",
+      "color": "onaccent"
+    },
+    {
+      "id": "zugzeile",
+      "type": "text",
+      "x": 48,
+      "y": 184,
+      "w": 264,
+      "h": 32,
+      "parent": "block",
+      "text": "RE7 05:42 Musterstadt Hbf",
+      "textStyle": "title",
+      "color": "onaccent"
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "x": 24,
+      "y": 280,
+      "w": 312,
+      "h": 248,
+      "parent": "grund",
+      "color": "muted",
+      "textStyle": "body",
+      "text": "Nächste Verbindung 06:12, Ankunft 06:48."
+    },
+    {
+      "id": "gesehen",
+      "type": "button",
+      "x": 24,
+      "y": 552,
+      "w": 312,
+      "h": 72,
+      "parent": "grund",
+      "text": "Gesehen",
+      "color": "surface",
+      "action": "Bestätigt und stoppt Ton"
+    },
+    {
+      "id": "navigator",
+      "type": "button",
+      "x": 24,
+      "y": 640,
+      "w": 312,
+      "h": 56,
+      "parent": "grund",
+      "text": "Im DB Navigator öffnen",
+      "action": "Bestätigt und öffnet den DB Navigator"
+    }
+  ],
+  "states": []
+}

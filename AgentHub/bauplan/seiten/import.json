@@ -1,0 +1,512 @@
+{
+  "format": "bauplan/1",
+  "id": "import",
+  "title": "Verbindung übernehmen",
+  "note": "Blatt von unten, öffnet sich, wenn ein Link aus dem DB Navigator mit „Teilen“ an KackZug geht (Android-Intent). Lädt die Verbindung bei bahn.de, zeigt die Teilstrecken und fragt: für eine Schicht (welche, Hin/Rück) oder als Einzelfahrt (Datum, Name). Ersetzt es eine vorhandene Fahrt, steht Vorher/Nachher da. Lang, scrollt; Foto nicht gesetzt, weil es nur den oberen Teil zeigt.",
+  "kind": "sheet",
+  "group": "App",
+  "frame": {
+    "device": "phone",
+    "width": 360,
+    "height": 1280
+  },
+  "elements": [
+    {
+      "id": "abdunkeln",
+      "type": "container",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 1280,
+      "color": "overlay",
+      "layout": "column"
+    },
+    {
+      "id": "blatt",
+      "type": "card",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 1280,
+      "parent": "abdunkeln",
+      "color": "surface",
+      "layout": "column",
+      "scroll": "vertical",
+      "gap": "l",
+      "note": "Ecken oben rund, Griff oben."
+    },
+    {
+      "id": "laedt-titel",
+      "type": "text",
+      "x": 16,
+      "y": 32,
+      "w": 328,
+      "h": 24,
+      "parent": "blatt",
+      "visible": false,
+      "text": "Verbindung wird geladen …",
+      "textStyle": "title"
+    },
+    {
+      "id": "laedt-balken",
+      "type": "progress",
+      "x": 16,
+      "y": 64,
+      "w": 328,
+      "h": 8,
+      "parent": "blatt",
+      "visible": false,
+      "color": "accent"
+    },
+    {
+      "id": "fehler-titel",
+      "type": "text",
+      "x": 16,
+      "y": 32,
+      "w": 328,
+      "h": 48,
+      "parent": "blatt",
+      "visible": false,
+      "icon": "Warnung",
+      "text": "Hm, den Link konnte ich nicht lesen.",
+      "textStyle": "title",
+      "color": "cancel-ink"
+    },
+    {
+      "id": "fehler-hand",
+      "type": "button",
+      "x": 16,
+      "y": 96,
+      "w": 328,
+      "h": 48,
+      "parent": "blatt",
+      "visible": false,
+      "text": "Von Hand eingeben",
+      "color": "accent",
+      "action": "Wechselt zur Eingabe von Hand"
+    },
+    {
+      "id": "titel",
+      "type": "text",
+      "x": 16,
+      "y": 32,
+      "w": 240,
+      "h": 24,
+      "parent": "blatt",
+      "text": "Verbindung erkannt",
+      "textStyle": "title"
+    },
+    {
+      "id": "aendern",
+      "type": "button",
+      "x": 256,
+      "y": 24,
+      "w": 88,
+      "h": 32,
+      "parent": "blatt",
+      "text": "Eingabe ändern",
+      "visible": false,
+      "action": "Zurück zur Eingabe von Hand"
+    },
+    {
+      "id": "zusammenfassung",
+      "type": "text",
+      "x": 16,
+      "y": 56,
+      "w": 328,
+      "h": 40,
+      "parent": "blatt",
+      "color": "muted",
+      "text": "22:10 Beispielhausen → Musterstadt Hbf 22:41 (RB21)"
+    },
+    {
+      "id": "strecken",
+      "type": "list",
+      "x": 16,
+      "y": 104,
+      "w": 328,
+      "h": 104,
+      "parent": "blatt",
+      "color": "surface-alt",
+      "layout": "column"
+    },
+    {
+      "id": "strecke",
+      "type": "container",
+      "x": 24,
+      "y": 112,
+      "w": 312,
+      "h": 88,
+      "parent": "strecken",
+      "component": "teilstrecke"
+    },
+    {
+      "id": "wofuer",
+      "type": "text",
+      "x": 16,
+      "y": 224,
+      "w": 328,
+      "h": 32,
+      "parent": "blatt",
+      "text": "Wofür ist die Verbindung?",
+      "textStyle": "title"
+    },
+    {
+      "id": "art",
+      "type": "tabs",
+      "x": 16,
+      "y": 264,
+      "w": 328,
+      "h": 96,
+      "parent": "blatt",
+      "items": [
+        "Schicht",
+        "Einzelfahrt"
+      ],
+      "color": "accent-soft",
+      "note": "Zwei große Wahlkacheln mit Symbol und Untertitel („Jede Woche wieder“ / „Nur an einem Tag“)."
+    },
+    {
+      "id": "schicht-label",
+      "type": "text",
+      "x": 16,
+      "y": 376,
+      "w": 328,
+      "h": 16,
+      "parent": "blatt",
+      "text": "Welche Schicht?",
+      "textStyle": "caption"
+    },
+    {
+      "id": "schichtwahl",
+      "type": "list",
+      "x": 16,
+      "y": 400,
+      "w": 328,
+      "h": 224,
+      "parent": "blatt",
+      "layout": "column",
+      "gap": "s",
+      "items": [
+        "Frühdienst",
+        "Spätdienst",
+        "Nachtdienst",
+        "Neue Schicht"
+      ],
+      "data": "ImportViewModel.Targets",
+      "note": "Optionsknöpfe als Kacheln; gewählte Kachel accent-soft mit accent-Rand."
+    },
+    {
+      "id": "neuer-name",
+      "type": "input",
+      "x": 16,
+      "y": 632,
+      "w": 328,
+      "h": 48,
+      "parent": "blatt",
+      "data": "Name der neuen Schicht, z. B. Frühdienst"
+    },
+    {
+      "id": "richtung-label",
+      "type": "text",
+      "x": 16,
+      "y": 696,
+      "w": 328,
+      "h": 16,
+      "parent": "blatt",
+      "text": "Hin- oder Rückfahrt?",
+      "textStyle": "caption"
+    },
+    {
+      "id": "richtung",
+      "type": "tabs",
+      "x": 16,
+      "y": 720,
+      "w": 328,
+      "h": 48,
+      "parent": "blatt",
+      "items": [
+        "Hinfahrt",
+        "Rückfahrt"
+      ],
+      "color": "surface-alt"
+    },
+    {
+      "id": "datum",
+      "type": "input",
+      "x": 16,
+      "y": 400,
+      "w": 160,
+      "h": 40,
+      "parent": "blatt",
+      "visible": false,
+      "text": "25.12.2026",
+      "note": "Datumsfeld; daneben der Wochentag; Fehler in late-ink."
+    },
+    {
+      "id": "fahrtname",
+      "type": "input",
+      "x": 16,
+      "y": 464,
+      "w": 328,
+      "h": 40,
+      "parent": "blatt",
+      "visible": false,
+      "data": "Name der Fahrt, höchstens 60"
+    },
+    {
+      "id": "ersetzt",
+      "type": "card",
+      "x": 16,
+      "y": 784,
+      "w": 328,
+      "h": 160,
+      "parent": "blatt",
+      "visible": false,
+      "color": "surface-alt",
+      "text": "Die vorhandene Fahrt wird ersetzt",
+      "note": "Vorher (muted) und Nachher."
+    },
+    {
+      "id": "hinweis",
+      "type": "text",
+      "x": 16,
+      "y": 784,
+      "w": 328,
+      "h": 32,
+      "parent": "blatt",
+      "visible": false,
+      "color": "late-ink",
+      "textStyle": "caption",
+      "text": "Gleise konnten gerade nicht geladen werden."
+    },
+    {
+      "id": "speichern",
+      "type": "button",
+      "x": 16,
+      "y": 960,
+      "w": 328,
+      "h": 48,
+      "parent": "blatt",
+      "text": "Speichern",
+      "color": "accent",
+      "action": "Speichert und schließt; Meldung „Hinfahrt für Frühdienst gespeichert.“"
+    },
+    {
+      "id": "abbrechen",
+      "type": "button",
+      "x": 16,
+      "y": 1024,
+      "w": 328,
+      "h": 48,
+      "parent": "blatt",
+      "text": "Abbrechen",
+      "action": "Schließt das Blatt"
+    },
+    {
+      "id": "speicher-hinweis",
+      "type": "text",
+      "x": 16,
+      "y": 1088,
+      "w": 328,
+      "h": 48,
+      "parent": "blatt",
+      "textStyle": "caption",
+      "text": "Gespeichert wird das Muster (Bahnhöfe, Uhrzeiten, Linie), nicht das Datum."
+    }
+  ],
+  "states": [
+    {
+      "id": "laedt",
+      "name": "Lädt",
+      "note": "",
+      "changes": [
+        {
+          "element": "laedt-titel",
+          "visible": true
+        },
+        {
+          "element": "laedt-balken",
+          "visible": true
+        },
+        {
+          "element": "titel",
+          "visible": false
+        },
+        {
+          "element": "zusammenfassung",
+          "visible": false
+        },
+        {
+          "element": "strecken",
+          "visible": false
+        },
+        {
+          "element": "wofuer",
+          "visible": false
+        },
+        {
+          "element": "art",
+          "visible": false
+        },
+        {
+          "element": "schicht-label",
+          "visible": false
+        },
+        {
+          "element": "schichtwahl",
+          "visible": false
+        },
+        {
+          "element": "neuer-name",
+          "visible": false
+        },
+        {
+          "element": "richtung-label",
+          "visible": false
+        },
+        {
+          "element": "richtung",
+          "visible": false
+        },
+        {
+          "element": "speichern",
+          "visible": false
+        },
+        {
+          "element": "abbrechen",
+          "visible": false
+        },
+        {
+          "element": "speicher-hinweis",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "fehler",
+      "name": "Link nicht lesbar",
+      "note": "„Abbrechen“ heißt hier „Schließen“.",
+      "changes": [
+        {
+          "element": "fehler-titel",
+          "visible": true
+        },
+        {
+          "element": "fehler-hand",
+          "visible": true
+        },
+        {
+          "element": "titel",
+          "visible": false
+        },
+        {
+          "element": "zusammenfassung",
+          "visible": false
+        },
+        {
+          "element": "strecken",
+          "visible": false
+        },
+        {
+          "element": "wofuer",
+          "visible": false
+        },
+        {
+          "element": "art",
+          "visible": false
+        },
+        {
+          "element": "schicht-label",
+          "visible": false
+        },
+        {
+          "element": "schichtwahl",
+          "visible": false
+        },
+        {
+          "element": "neuer-name",
+          "visible": false
+        },
+        {
+          "element": "richtung-label",
+          "visible": false
+        },
+        {
+          "element": "richtung",
+          "visible": false
+        },
+        {
+          "element": "speichern",
+          "visible": false
+        },
+        {
+          "element": "speicher-hinweis",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "einzelfahrt",
+      "name": "Als Einzelfahrt",
+      "note": "",
+      "changes": [
+        {
+          "element": "schicht-label",
+          "visible": false
+        },
+        {
+          "element": "schichtwahl",
+          "visible": false
+        },
+        {
+          "element": "neuer-name",
+          "visible": false
+        },
+        {
+          "element": "richtung-label",
+          "visible": false
+        },
+        {
+          "element": "richtung",
+          "visible": false
+        },
+        {
+          "element": "datum",
+          "visible": true
+        },
+        {
+          "element": "fahrtname",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "ersetzt",
+      "name": "Ersetzt vorhandene Fahrt",
+      "note": "",
+      "changes": [
+        {
+          "element": "ersetzt",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "von-hand",
+      "name": "Nach Eingabe von Hand",
+      "note": "",
+      "changes": [
+        {
+          "element": "aendern",
+          "visible": true
+        },
+        {
+          "element": "hinweis",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "scroll": "vertical"
+}

@@ -1,0 +1,530 @@
+{
+  "format": "bauplan/1",
+  "id": "einstellungen",
+  "title": "Einstellungen",
+  "note": "Lange Seite in Gruppen. Jede Änderung speichert sofort und zeigt kurz „Gespeichert“. Zahlenfelder prüfen beim Verlassen. Das Foto zeigt nur den oberen Teil und ist deshalb nicht gesetzt (Bilder: settings-*.png der Tour).",
+  "kind": "screen",
+  "group": "App",
+  "frame": {
+    "device": "phone",
+    "width": 360,
+    "height": 2128
+  },
+  "elements": [
+    {
+      "id": "kopfzeile",
+      "type": "card",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 48,
+      "component": "kopfzeile",
+      "color": "surface",
+      "layout": "row",
+      "gap": "s"
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "x": 16,
+      "y": 8,
+      "w": 32,
+      "h": 32,
+      "parent": "kopfzeile",
+      "text": "Logo: Zug mit Gesicht auf orangem Grund"
+    },
+    {
+      "id": "marke",
+      "type": "text",
+      "x": 56,
+      "y": 8,
+      "w": 120,
+      "h": 32,
+      "parent": "kopfzeile",
+      "text": "KackZug",
+      "textStyle": "title",
+      "note": "„Kack“ in accent-ink, „Zug“ in text."
+    },
+    {
+      "id": "hauptleiste",
+      "type": "navigation",
+      "x": 0,
+      "y": 2072,
+      "w": 360,
+      "h": 56,
+      "component": "hauptleiste",
+      "color": "surface",
+      "items": [
+        "Woche",
+        "Fahrten",
+        "Schichten",
+        "Einstellungen"
+      ],
+      "data": "Reiter aus MainViewModel.NavItems",
+      "action": "Wechselt die Hauptseite",
+      "note": "Gewählt: Einstellungen. Gewählter Reiter in accent mit kurzem Balken oben."
+    },
+    {
+      "id": "inhalt",
+      "type": "container",
+      "x": 0,
+      "y": 48,
+      "w": 360,
+      "h": 2024,
+      "layout": "column",
+      "scroll": "vertical",
+      "gap": "xs"
+    },
+    {
+      "id": "titel",
+      "type": "text",
+      "x": 16,
+      "y": 64,
+      "w": 328,
+      "h": 32,
+      "parent": "inhalt",
+      "text": "Einstellungen",
+      "textStyle": "h2"
+    },
+    {
+      "id": "rechte-titel",
+      "type": "text",
+      "x": 16,
+      "y": 112,
+      "w": 328,
+      "h": 24,
+      "parent": "inhalt",
+      "text": "Damit Alarme sicher ankommen",
+      "textStyle": "small",
+      "color": "muted"
+    },
+    {
+      "id": "rechte",
+      "type": "card",
+      "x": 16,
+      "y": 144,
+      "w": 328,
+      "h": 80,
+      "parent": "inhalt",
+      "component": "einstellungsgruppe",
+      "layout": "column"
+    },
+    {
+      "id": "recht",
+      "type": "card",
+      "x": 24,
+      "y": 152,
+      "w": 312,
+      "h": 64,
+      "parent": "rechte",
+      "text": "Benachrichtigungen",
+      "component": "einstellungszeile",
+      "repeat": 4,
+      "note": "Android: Benachrichtigungen, Exakte Alarme, Vollbild, Akku-Optimierung; je Zeile „Erlaubt“ (ok) oder „Fehlt“ (cancel) mit Knopf „Erlauben“. Desktop: Hinweis statt Liste.",
+      "data": "IPlatform.Permissions"
+    },
+    {
+      "id": "wann-titel",
+      "type": "text",
+      "x": 16,
+      "y": 240,
+      "w": 328,
+      "h": 24,
+      "parent": "inhalt",
+      "text": "Wann geprüft wird",
+      "textStyle": "small",
+      "color": "muted"
+    },
+    {
+      "id": "wann",
+      "type": "card",
+      "x": 16,
+      "y": 272,
+      "w": 328,
+      "h": 344,
+      "parent": "inhalt",
+      "component": "einstellungsgruppe",
+      "layout": "column"
+    },
+    {
+      "id": "vorlauf",
+      "type": "checkbox",
+      "x": 24,
+      "y": 280,
+      "w": 312,
+      "h": 120,
+      "parent": "wann",
+      "text": "Vor der ersten Abfahrt: 2 Std., 90 Min., 1 Std., 45 Min., 30 Min., 15 Min. vorher",
+      "note": "Mehrfachwahl, Häkchen in accent; Hinweis „Echtzeit gibt es meist erst kurz vorher.“"
+    },
+    {
+      "id": "abend",
+      "type": "switch",
+      "x": 24,
+      "y": 416,
+      "w": 312,
+      "h": 48,
+      "parent": "wann",
+      "text": "Am Abend vorher prüfen"
+    },
+    {
+      "id": "abend-zeit",
+      "type": "input",
+      "x": 24,
+      "y": 480,
+      "w": 312,
+      "h": 48,
+      "parent": "wann",
+      "text": "Uhrzeit 20:00",
+      "note": "Nur sichtbar, wenn Abend-Check an; ungültig: Hinweis in late-ink."
+    },
+    {
+      "id": "abend-ok",
+      "type": "switch",
+      "x": 24,
+      "y": 544,
+      "w": 312,
+      "h": 64,
+      "parent": "wann",
+      "text": "Auch melden, wenn alles im Plan ist"
+    },
+    {
+      "id": "was-titel",
+      "type": "text",
+      "x": 16,
+      "y": 632,
+      "w": 328,
+      "h": 24,
+      "parent": "inhalt",
+      "text": "Was gemeldet wird",
+      "textStyle": "small",
+      "color": "muted"
+    },
+    {
+      "id": "was",
+      "type": "card",
+      "x": 16,
+      "y": 664,
+      "w": 328,
+      "h": 456,
+      "parent": "inhalt",
+      "component": "einstellungsgruppe",
+      "layout": "column"
+    },
+    {
+      "id": "verspaetung",
+      "type": "input",
+      "x": 24,
+      "y": 672,
+      "w": 312,
+      "h": 56,
+      "parent": "was",
+      "text": "Verspätung ab 5 Minuten"
+    },
+    {
+      "id": "umstieg",
+      "type": "input",
+      "x": 24,
+      "y": 744,
+      "w": 312,
+      "h": 56,
+      "parent": "was",
+      "text": "Zeit zum Umsteigen 4 Minuten"
+    },
+    {
+      "id": "hartnaeckig",
+      "type": "switch",
+      "x": 24,
+      "y": 816,
+      "w": 312,
+      "h": 48,
+      "parent": "was",
+      "text": "Hartnäckig melden"
+    },
+    {
+      "id": "ton",
+      "type": "switch",
+      "x": 24,
+      "y": 880,
+      "w": 312,
+      "h": 48,
+      "parent": "was",
+      "text": "Alarmton"
+    },
+    {
+      "id": "vollbild",
+      "type": "switch",
+      "x": 24,
+      "y": 944,
+      "w": 312,
+      "h": 48,
+      "parent": "was",
+      "text": "Vollbild-Alarm"
+    },
+    {
+      "id": "nichtstoeren",
+      "type": "switch",
+      "x": 24,
+      "y": 1008,
+      "w": 312,
+      "h": 48,
+      "parent": "was",
+      "text": "Nicht stören durchbrechen"
+    },
+    {
+      "id": "testalarm",
+      "type": "button",
+      "x": 24,
+      "y": 1072,
+      "w": 312,
+      "h": 40,
+      "parent": "was",
+      "text": "Testalarm",
+      "icon": "Glocke",
+      "action": "Löst einen Probealarm aus"
+    },
+    {
+      "id": "neue-woche-titel",
+      "type": "text",
+      "x": 16,
+      "y": 1136,
+      "w": 328,
+      "h": 24,
+      "parent": "inhalt",
+      "text": "Neue Woche",
+      "textStyle": "small",
+      "color": "muted"
+    },
+    {
+      "id": "neue-woche",
+      "type": "card",
+      "x": 16,
+      "y": 1168,
+      "w": 328,
+      "h": 96,
+      "parent": "inhalt",
+      "component": "einstellungsgruppe",
+      "layout": "column"
+    },
+    {
+      "id": "kopieren",
+      "type": "checkbox",
+      "x": 24,
+      "y": 1176,
+      "w": 312,
+      "h": 80,
+      "parent": "neue-woche",
+      "text": "Woche von vorher übernehmen / Leer beginnen",
+      "note": "Zwei Optionsknöpfe (eine Wahl)."
+    },
+    {
+      "id": "aussehen-titel",
+      "type": "text",
+      "x": 16,
+      "y": 1280,
+      "w": 328,
+      "h": 24,
+      "parent": "inhalt",
+      "text": "Aussehen",
+      "textStyle": "small",
+      "color": "muted"
+    },
+    {
+      "id": "aussehen",
+      "type": "card",
+      "x": 16,
+      "y": 1312,
+      "w": 328,
+      "h": 296,
+      "parent": "inhalt",
+      "component": "einstellungsgruppe",
+      "layout": "column"
+    },
+    {
+      "id": "sprache",
+      "type": "tabs",
+      "x": 24,
+      "y": 1320,
+      "w": 312,
+      "h": 56,
+      "parent": "aussehen",
+      "text": "Sprache",
+      "items": [
+        "System",
+        "Deutsch",
+        "English"
+      ]
+    },
+    {
+      "id": "thema",
+      "type": "tabs",
+      "x": 24,
+      "y": 1392,
+      "w": 312,
+      "h": 40,
+      "parent": "aussehen",
+      "text": "Design",
+      "items": [
+        "System",
+        "Hell",
+        "Dunkel"
+      ]
+    },
+    {
+      "id": "akzent",
+      "type": "button",
+      "x": 24,
+      "y": 1448,
+      "w": 312,
+      "h": 48,
+      "parent": "aussehen",
+      "text": "Akzentfarbe (Farbwähler)",
+      "note": "ColorPicker; ändert accent zur Laufzeit."
+    },
+    {
+      "id": "vorlagen",
+      "type": "list",
+      "x": 24,
+      "y": 1512,
+      "w": 312,
+      "h": 88,
+      "parent": "aussehen",
+      "text": "Farbvorlagen",
+      "items": [
+        "Orange (Standard)",
+        "Petrol",
+        "Blau",
+        "Violett",
+        "Schiefer"
+      ],
+      "action": "Setzt die Akzentfarbe"
+    },
+    {
+      "id": "updates-titel",
+      "type": "text",
+      "x": 16,
+      "y": 1624,
+      "w": 328,
+      "h": 24,
+      "parent": "inhalt",
+      "text": "Updates",
+      "textStyle": "small",
+      "color": "muted"
+    },
+    {
+      "id": "updates",
+      "type": "card",
+      "x": 16,
+      "y": 1656,
+      "w": 328,
+      "h": 200,
+      "parent": "inhalt",
+      "component": "einstellungsgruppe",
+      "layout": "column"
+    },
+    {
+      "id": "update-pruefen",
+      "type": "switch",
+      "x": 24,
+      "y": 1664,
+      "w": 312,
+      "h": 48,
+      "parent": "updates",
+      "text": "Nach Updates suchen"
+    },
+    {
+      "id": "vorab",
+      "type": "switch",
+      "x": 24,
+      "y": 1728,
+      "w": 312,
+      "h": 48,
+      "parent": "updates",
+      "text": "Vorabversionen"
+    },
+    {
+      "id": "update-jetzt",
+      "type": "button",
+      "x": 24,
+      "y": 1792,
+      "w": 312,
+      "h": 56,
+      "parent": "updates",
+      "text": "Jetzt nach Updates suchen",
+      "icon": "Neu laden",
+      "action": "Fragt GitHub nach einer neuen Version"
+    },
+    {
+      "id": "tutorial",
+      "type": "button",
+      "x": 16,
+      "y": 1880,
+      "w": 328,
+      "h": 40,
+      "parent": "inhalt",
+      "text": "Kurzanleitung zeigen",
+      "icon": "Fragezeichen",
+      "action": "Öffnet die Kurzanleitung"
+    },
+    {
+      "id": "version",
+      "type": "text",
+      "x": 16,
+      "y": 1936,
+      "w": 328,
+      "h": 16,
+      "parent": "inhalt",
+      "text": "Version 0.5.1",
+      "textStyle": "caption"
+    },
+    {
+      "id": "haftung",
+      "type": "text",
+      "x": 16,
+      "y": 1960,
+      "w": 328,
+      "h": 48,
+      "parent": "inhalt",
+      "textStyle": "caption",
+      "text": "Kein Angebot der Deutschen Bahn. Angaben ohne Gewähr."
+    },
+    {
+      "id": "gespeichert",
+      "type": "badge",
+      "x": 96,
+      "y": 2024,
+      "w": 168,
+      "h": 40,
+      "text": "Gespeichert",
+      "icon": "Haken",
+      "color": "ok",
+      "visible": false,
+      "note": "Blendet kurz unten ein, wenn eine Einstellung gespeichert wurde."
+    }
+  ],
+  "states": [
+    {
+      "id": "gespeichert",
+      "name": "Gespeichert",
+      "note": "",
+      "changes": [
+        {
+          "element": "gespeichert",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "abend-aus",
+      "name": "Abend-Check aus",
+      "note": "",
+      "changes": [
+        {
+          "element": "abend-zeit",
+          "visible": false
+        }
+      ]
+    }
+  ],
+  "scroll": "vertical"
+}

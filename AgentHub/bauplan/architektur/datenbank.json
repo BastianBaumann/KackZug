@@ -1,0 +1,249 @@
+{
+  "format": "bauplan/1",
+  "kind": "database",
+  "boxes": [
+    {
+      "id": "appdata",
+      "kind": "table",
+      "name": "kackzug.json",
+      "x": 40,
+      "y": 40,
+      "note": "Datei im App-Ordner (AppDataStore), ein JSON-Objekt AppData; kein SQL.",
+      "fields": [
+        {
+          "name": "SchemaVersion",
+          "type": "int",
+          "required": true
+        },
+        {
+          "name": "Settings",
+          "type": "Settings",
+          "required": true
+        },
+        {
+          "name": "Shifts",
+          "type": "Shift[]"
+        },
+        {
+          "name": "CurrentWeek",
+          "type": "WeekPlan"
+        },
+        {
+          "name": "NextWeek",
+          "type": "WeekPlan"
+        },
+        {
+          "name": "Trips",
+          "type": "OneOffTrip[]"
+        },
+        {
+          "name": "CheckStates",
+          "type": "CheckState[]"
+        },
+        {
+          "name": "LastUpdateCheck",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "kind": "table",
+      "name": "Shift",
+      "x": 360,
+      "y": 40,
+      "note": "Teil von kackzug.json",
+      "fields": [
+        {
+          "name": "Id",
+          "type": "guid",
+          "key": "primary"
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "ColorHex",
+          "type": "text"
+        },
+        {
+          "name": "Outbound",
+          "type": "SavedConnection"
+        },
+        {
+          "name": "Return",
+          "type": "SavedConnection"
+        }
+      ]
+    },
+    {
+      "id": "dayplan",
+      "kind": "table",
+      "name": "WeekPlan.Days",
+      "x": 360,
+      "y": 320,
+      "note": "7 Tage je Woche (WeekStart), aktuelle und nächste Woche",
+      "fields": [
+        {
+          "name": "Day",
+          "type": "weekday",
+          "key": "primary"
+        },
+        {
+          "name": "ShiftId",
+          "type": "guid",
+          "key": "foreign"
+        },
+        {
+          "name": "OutboundEnabled",
+          "type": "bool"
+        },
+        {
+          "name": "ReturnEnabled",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "id": "oneofftrip",
+      "kind": "table",
+      "name": "OneOffTrip",
+      "x": 680,
+      "y": 40,
+      "note": "Einzelfahrt; vergangene löscht DataMaintenance",
+      "fields": [
+        {
+          "name": "Id",
+          "type": "guid",
+          "key": "primary"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "TravelDate",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "Connection",
+          "type": "SavedConnection",
+          "required": true
+        },
+        {
+          "name": "CreatedAt",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "savedconnection",
+      "kind": "table",
+      "name": "SavedConnection / Leg",
+      "x": 680,
+      "y": 320,
+      "note": "Verbindung als Liste von Teilstrecken; Muster ohne Datum",
+      "fields": [
+        {
+          "name": "Legs[].Kind",
+          "type": "ride|walk"
+        },
+        {
+          "name": "Legs[].From / To",
+          "type": "Station(Name, EvaNumber)"
+        },
+        {
+          "name": "Legs[].PlannedDeparture / Arrival",
+          "type": "time"
+        },
+        {
+          "name": "Legs[].Line / TrainNumber / PlannedPlatform",
+          "type": "text"
+        },
+        {
+          "name": "ImportedAt",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "checkstate",
+      "kind": "table",
+      "name": "CheckState",
+      "x": 40,
+      "y": 400,
+      "note": "Letzter Prüfstand je Datum, Schicht, Richtung; verhindert doppelte Meldungen",
+      "fields": [
+        {
+          "name": "Date",
+          "type": "date",
+          "key": "primary"
+        },
+        {
+          "name": "ShiftId",
+          "type": "guid",
+          "key": "foreign"
+        },
+        {
+          "name": "Direction",
+          "type": "outbound|return",
+          "key": "primary"
+        },
+        {
+          "name": "LastStatusHash",
+          "type": "text"
+        },
+        {
+          "name": "LastNotifiedHash",
+          "type": "text"
+        },
+        {
+          "name": "LastCheckedAt",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "pendingalarm",
+      "kind": "table",
+      "name": "pending-alarms.json",
+      "x": 40,
+      "y": 680,
+      "note": "Zweite Datei (PendingAlarmStore): Alarme, die noch bestätigt werden müssen",
+      "fields": [
+        {
+          "name": "NotificationId",
+          "type": "int",
+          "key": "primary"
+        },
+        {
+          "name": "Headline",
+          "type": "text"
+        },
+        {
+          "name": "Text",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "r1",
+      "from": "dayplan.ShiftId",
+      "to": "shift.Id",
+      "kind": "n-1",
+      "note": "leer = frei"
+    },
+    {
+      "id": "r2",
+      "from": "checkstate.ShiftId",
+      "to": "shift.Id",
+      "kind": "n-1",
+      "note": ""
+    }
+  ]
+}

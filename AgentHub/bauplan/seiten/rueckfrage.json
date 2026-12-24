@@ -1,0 +1,102 @@
+{
+  "format": "bauplan/1",
+  "id": "rueckfrage",
+  "title": "Rückfrage",
+  "note": "Ein Bestätigungsdialog für alles, was etwas löscht (ConfirmViewModel): Schicht löschen, Einzelfahrt löschen. Bestätigen ist rot (destructive).",
+  "kind": "dialog",
+  "group": "App",
+  "frame": {
+    "device": "phone",
+    "width": 360,
+    "height": 736
+  },
+  "elements": [
+    {
+      "id": "abdunkeln",
+      "type": "container",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 736,
+      "color": "overlay",
+      "layout": "column"
+    },
+    {
+      "id": "karte",
+      "type": "card",
+      "x": 16,
+      "y": 280,
+      "w": 328,
+      "h": 176,
+      "parent": "abdunkeln",
+      "layout": "column",
+      "gap": "m"
+    },
+    {
+      "id": "titel",
+      "type": "text",
+      "x": 40,
+      "y": 304,
+      "w": 280,
+      "h": 24,
+      "parent": "karte",
+      "text": "Schicht löschen?",
+      "textStyle": "title"
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "x": 40,
+      "y": 336,
+      "w": 280,
+      "h": 48,
+      "parent": "karte",
+      "text": "„Frühdienst“ wird gelöscht. Tage mit dieser Schicht sind danach frei."
+    },
+    {
+      "id": "abbrechen",
+      "type": "button",
+      "x": 120,
+      "y": 400,
+      "w": 104,
+      "h": 40,
+      "parent": "karte",
+      "text": "Abbrechen",
+      "action": "Schließt"
+    },
+    {
+      "id": "bestaetigen",
+      "type": "button",
+      "x": 232,
+      "y": 400,
+      "w": 88,
+      "h": 40,
+      "parent": "karte",
+      "text": "Löschen",
+      "color": "cancel-ink",
+      "action": "Löscht und zeigt eine Meldung"
+    }
+  ],
+  "states": [
+    {
+      "id": "fahrt",
+      "name": "Einzelfahrt löschen",
+      "note": "",
+      "changes": [
+        {
+          "element": "titel",
+          "text": "Fahrt löschen?"
+        },
+        {
+          "element": "text",
+          "text": "„Konzert im Stadtpark“ wird gelöscht."
+        }
+      ]
+    }
+  ],
+  "background": {
+    "image": "bilder/rueckfrage-shift-delete-confirm.png",
+    "source": "Bildschirmfoto der Desktop-Fassung, Screenshot-Tour mit Beispieldaten",
+    "opacity": 0.6
+  }
+}

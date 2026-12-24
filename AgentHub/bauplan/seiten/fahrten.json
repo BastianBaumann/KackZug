@@ -1,0 +1,313 @@
+{
+  "format": "bauplan/1",
+  "id": "fahrten",
+  "title": "Einzelfahrten",
+  "note": "Fahrten an einem einzelnen Tag (z. B. Konzert). Vergangene Fahrten löscht KackZug von selbst. Je Karte: Kicker (HEUTE/MORGEN), Name, Datum, Zeiten, Strecke, Live-Abzeichen, Details, DB Navigator, Löschen mit Rückfrage.",
+  "kind": "screen",
+  "group": "App",
+  "frame": {
+    "device": "phone",
+    "width": 360,
+    "height": 736
+  },
+  "elements": [
+    {
+      "id": "kopfzeile",
+      "type": "card",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 48,
+      "component": "kopfzeile",
+      "color": "surface",
+      "layout": "row",
+      "gap": "s"
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "x": 16,
+      "y": 8,
+      "w": 32,
+      "h": 32,
+      "parent": "kopfzeile",
+      "text": "Logo: Zug mit Gesicht auf orangem Grund"
+    },
+    {
+      "id": "marke",
+      "type": "text",
+      "x": 56,
+      "y": 8,
+      "w": 120,
+      "h": 32,
+      "parent": "kopfzeile",
+      "text": "KackZug",
+      "textStyle": "title",
+      "note": "„Kack“ in accent-ink, „Zug“ in text."
+    },
+    {
+      "id": "hauptleiste",
+      "type": "navigation",
+      "x": 0,
+      "y": 680,
+      "w": 360,
+      "h": 56,
+      "component": "hauptleiste",
+      "color": "surface",
+      "items": [
+        "Woche",
+        "Fahrten",
+        "Schichten",
+        "Einstellungen"
+      ],
+      "data": "Reiter aus MainViewModel.NavItems",
+      "action": "Wechselt die Hauptseite",
+      "note": "Gewählt: Fahrten. Gewählter Reiter in accent mit kurzem Balken oben."
+    },
+    {
+      "id": "inhalt",
+      "type": "container",
+      "x": 0,
+      "y": 48,
+      "w": 360,
+      "h": 632,
+      "layout": "column",
+      "scroll": "vertical",
+      "gap": "m"
+    },
+    {
+      "id": "titel",
+      "type": "text",
+      "x": 16,
+      "y": 64,
+      "w": 328,
+      "h": 32,
+      "parent": "inhalt",
+      "text": "Einzelfahrten",
+      "textStyle": "h2"
+    },
+    {
+      "id": "pruefen",
+      "type": "button",
+      "x": 16,
+      "y": 104,
+      "w": 328,
+      "h": 48,
+      "parent": "inhalt",
+      "text": "Jetzt prüfen (alle Fahrten)",
+      "icon": "Neu laden",
+      "color": "accent",
+      "action": "Prüft alle Einzelfahrten live"
+    },
+    {
+      "id": "prueft",
+      "type": "progress",
+      "x": 16,
+      "y": 160,
+      "w": 328,
+      "h": 8,
+      "parent": "inhalt",
+      "visible": false,
+      "color": "accent"
+    },
+    {
+      "id": "leer",
+      "type": "card",
+      "x": 16,
+      "y": 104,
+      "w": 328,
+      "h": 160,
+      "parent": "inhalt",
+      "visible": false,
+      "icon": "Zug",
+      "text": "Noch keine Einzelfahrt",
+      "note": "Erklärt, wie man eine Einzelfahrt aus dem DB Navigator teilt."
+    },
+    {
+      "id": "fahrten",
+      "type": "list",
+      "x": 16,
+      "y": 160,
+      "w": 328,
+      "h": 232,
+      "parent": "inhalt",
+      "layout": "column",
+      "gap": "m",
+      "data": "TripsViewModel.Trips (OneOffTrip, nach Datum)"
+    },
+    {
+      "id": "fahrt",
+      "type": "card",
+      "x": 16,
+      "y": 160,
+      "w": 328,
+      "h": 232,
+      "parent": "fahrten",
+      "component": "einzelfahrtkarte",
+      "repeat": 3,
+      "layout": "column",
+      "note": "Streifen links in accent."
+    },
+    {
+      "id": "fahrt-kicker",
+      "type": "text",
+      "x": 32,
+      "y": 176,
+      "w": 200,
+      "h": 16,
+      "parent": "fahrt",
+      "text": "MORGEN",
+      "color": "accent-ink",
+      "textStyle": "caption"
+    },
+    {
+      "id": "fahrt-name",
+      "type": "text",
+      "x": 32,
+      "y": 192,
+      "w": 264,
+      "h": 24,
+      "parent": "fahrt",
+      "text": "Konzert im Stadtpark",
+      "textStyle": "title"
+    },
+    {
+      "id": "fahrt-loeschen",
+      "type": "button",
+      "x": 304,
+      "y": 184,
+      "w": 32,
+      "h": 32,
+      "parent": "fahrt",
+      "icon": "Mülleimer",
+      "action": "Fragt nach und löscht die Fahrt"
+    },
+    {
+      "id": "fahrt-datum",
+      "type": "text",
+      "x": 32,
+      "y": 216,
+      "w": 264,
+      "h": 16,
+      "parent": "fahrt",
+      "text": "Freitag, 25.12.2026",
+      "textStyle": "caption"
+    },
+    {
+      "id": "fahrt-zeiten",
+      "type": "text",
+      "x": 32,
+      "y": 240,
+      "w": 264,
+      "h": 24,
+      "parent": "fahrt",
+      "text": "22:10 → 22:41",
+      "textStyle": "title"
+    },
+    {
+      "id": "fahrt-strecke",
+      "type": "text",
+      "x": 32,
+      "y": 264,
+      "w": 264,
+      "h": 16,
+      "parent": "fahrt",
+      "text": "Beispielhausen → Musterstadt Hbf",
+      "color": "muted"
+    },
+    {
+      "id": "fahrt-status",
+      "type": "badge",
+      "x": 32,
+      "y": 288,
+      "w": 48,
+      "h": 24,
+      "parent": "fahrt",
+      "text": "?",
+      "color": "unknown"
+    },
+    {
+      "id": "fahrt-details",
+      "type": "button",
+      "x": 248,
+      "y": 288,
+      "w": 88,
+      "h": 32,
+      "parent": "fahrt",
+      "text": "Details",
+      "color": "accent-ink",
+      "action": "Öffnet die Detailansicht der Fahrt"
+    },
+    {
+      "id": "fahrt-navigator",
+      "type": "button",
+      "x": 32,
+      "y": 328,
+      "w": 304,
+      "h": 48,
+      "parent": "fahrt",
+      "text": "Im DB Navigator öffnen",
+      "icon": "Zug"
+    },
+    {
+      "id": "hand",
+      "type": "button",
+      "x": 16,
+      "y": 400,
+      "w": 328,
+      "h": 48,
+      "parent": "inhalt",
+      "text": "Verbindung von Hand eingeben",
+      "icon": "Plus",
+      "action": "Öffnet die Eingabe von Hand"
+    },
+    {
+      "id": "hand-hinweis",
+      "type": "text",
+      "x": 16,
+      "y": 456,
+      "w": 328,
+      "h": 16,
+      "parent": "inhalt",
+      "textStyle": "caption",
+      "text": "Nur falls Teilen aus dem DB Navigator nicht klappt."
+    }
+  ],
+  "states": [
+    {
+      "id": "leer",
+      "name": "Keine Einzelfahrt",
+      "note": "",
+      "changes": [
+        {
+          "element": "leer",
+          "visible": true
+        },
+        {
+          "element": "pruefen",
+          "visible": false
+        },
+        {
+          "element": "fahrten",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "prueft",
+      "name": "Prüft gerade",
+      "note": "",
+      "changes": [
+        {
+          "element": "prueft",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "background": {
+    "image": "bilder/fahrten-trips-light.png",
+    "source": "Bildschirmfoto der Desktop-Fassung, Screenshot-Tour mit Beispieldaten",
+    "opacity": 0.6
+  }
+}

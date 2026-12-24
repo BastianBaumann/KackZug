@@ -1,0 +1,217 @@
+{
+  "format": "bauplan/1",
+  "id": "schichten",
+  "title": "Schichten",
+  "note": "Liste der Schichten (z. B. Frühdienst) mit gespeicherter Hin- und Rückverbindung. Eine Verbindung kommt meist über „Teilen“ aus dem DB Navigator (öffnet den Import), sonst von Hand. Tippen auf eine Karte öffnet den Editor.",
+  "kind": "screen",
+  "group": "App",
+  "frame": {
+    "device": "phone",
+    "width": 360,
+    "height": 736
+  },
+  "elements": [
+    {
+      "id": "kopfzeile",
+      "type": "card",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 48,
+      "component": "kopfzeile",
+      "color": "surface",
+      "layout": "row",
+      "gap": "s"
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "x": 16,
+      "y": 8,
+      "w": 32,
+      "h": 32,
+      "parent": "kopfzeile",
+      "text": "Logo: Zug mit Gesicht auf orangem Grund"
+    },
+    {
+      "id": "marke",
+      "type": "text",
+      "x": 56,
+      "y": 8,
+      "w": 120,
+      "h": 32,
+      "parent": "kopfzeile",
+      "text": "KackZug",
+      "textStyle": "title",
+      "note": "„Kack“ in accent-ink, „Zug“ in text."
+    },
+    {
+      "id": "hauptleiste",
+      "type": "navigation",
+      "x": 0,
+      "y": 680,
+      "w": 360,
+      "h": 56,
+      "component": "hauptleiste",
+      "color": "surface",
+      "items": [
+        "Woche",
+        "Fahrten",
+        "Schichten",
+        "Einstellungen"
+      ],
+      "data": "Reiter aus MainViewModel.NavItems",
+      "action": "Wechselt die Hauptseite",
+      "note": "Gewählt: Schichten. Gewählter Reiter in accent mit kurzem Balken oben."
+    },
+    {
+      "id": "inhalt",
+      "type": "container",
+      "x": 0,
+      "y": 48,
+      "w": 360,
+      "h": 632,
+      "layout": "column",
+      "scroll": "vertical",
+      "gap": "m"
+    },
+    {
+      "id": "titel",
+      "type": "text",
+      "x": 16,
+      "y": 64,
+      "w": 200,
+      "h": 32,
+      "parent": "inhalt",
+      "text": "Schichten",
+      "textStyle": "h2"
+    },
+    {
+      "id": "neu",
+      "type": "button",
+      "x": 216,
+      "y": 64,
+      "w": 128,
+      "h": 40,
+      "parent": "inhalt",
+      "text": "Neue Schicht",
+      "icon": "Plus",
+      "color": "accent",
+      "action": "Öffnet den Editor für eine neue Schicht"
+    },
+    {
+      "id": "leer",
+      "type": "card",
+      "x": 16,
+      "y": 120,
+      "w": 328,
+      "h": 160,
+      "parent": "inhalt",
+      "visible": false,
+      "icon": "Teilen",
+      "text": "Noch keine Schicht"
+    },
+    {
+      "id": "schichten",
+      "type": "list",
+      "x": 16,
+      "y": 120,
+      "w": 328,
+      "h": 456,
+      "parent": "inhalt",
+      "layout": "column",
+      "gap": "m",
+      "data": "ShiftsViewModel.Shifts"
+    },
+    {
+      "id": "schicht",
+      "type": "card",
+      "x": 16,
+      "y": 120,
+      "w": 328,
+      "h": 144,
+      "parent": "schichten",
+      "component": "schichtkarte",
+      "repeat": 3,
+      "layout": "column",
+      "action": "Öffnet den Editor dieser Schicht",
+      "note": "Streifen links in der Schichtfarbe."
+    },
+    {
+      "id": "schicht-name",
+      "type": "badge",
+      "x": 32,
+      "y": 136,
+      "w": 120,
+      "h": 32,
+      "parent": "schicht",
+      "text": "Frühdienst",
+      "color": "shift-1"
+    },
+    {
+      "id": "schicht-hin",
+      "type": "text",
+      "x": 32,
+      "y": 176,
+      "w": 296,
+      "h": 32,
+      "parent": "schicht",
+      "text": "Hinfahrt: 05:42 Musterstadt Hbf → …"
+    },
+    {
+      "id": "schicht-rueck",
+      "type": "text",
+      "x": 32,
+      "y": 216,
+      "w": 296,
+      "h": 32,
+      "parent": "schicht",
+      "text": "Rückfahrt: 14:48 Beispielhausen → …"
+    },
+    {
+      "id": "hand",
+      "type": "button",
+      "x": 16,
+      "y": 592,
+      "w": 328,
+      "h": 48,
+      "parent": "inhalt",
+      "text": "Verbindung von Hand eingeben",
+      "icon": "Zug",
+      "action": "Öffnet die Eingabe von Hand"
+    },
+    {
+      "id": "hand-hinweis",
+      "type": "text",
+      "x": 16,
+      "y": 648,
+      "w": 328,
+      "h": 16,
+      "parent": "inhalt",
+      "textStyle": "caption",
+      "text": "Nur falls Teilen aus dem DB Navigator nicht klappt."
+    }
+  ],
+  "states": [
+    {
+      "id": "leer",
+      "name": "Keine Schicht",
+      "note": "",
+      "changes": [
+        {
+          "element": "leer",
+          "visible": true
+        },
+        {
+          "element": "schichten",
+          "visible": false
+        }
+      ]
+    }
+  ],
+  "background": {
+    "image": "bilder/schichten-shifts-light.png",
+    "source": "Bildschirmfoto der Desktop-Fassung, Screenshot-Tour mit Beispieldaten",
+    "opacity": 0.6
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "format": "bauplan/1",
+  "kind": "server",
+  "boxes": [
+    {
+      "id": "app",
+      "kind": "service",
+      "name": "KackZug-App",
+      "runs_on": "Android-Handy (Avalonia)",
+      "x": 40,
+      "y": 40,
+      "note": "Oberfläche; Desktop-Fassung nur zum Entwickeln"
+    },
+    {
+      "id": "pruefung",
+      "kind": "service",
+      "name": "Hintergrundprüfung",
+      "runs_on": "Android (AlarmManager, Receiver)",
+      "x": 40,
+      "y": 240,
+      "note": "CheckAlarmReceiver/BootReceiver; BackgroundCheck plant nächste Prüfung, meldet"
+    },
+    {
+      "id": "speicher",
+      "kind": "store",
+      "name": "JSON-Dateien",
+      "runs_on": "App-Ordner auf dem Gerät",
+      "x": 360,
+      "y": 240,
+      "note": "kackzug.json, pending-alarms.json"
+    },
+    {
+      "id": "bahn",
+      "kind": "external",
+      "name": "bahn.de Web-API",
+      "x": 680,
+      "y": 40,
+      "note": "inoffiziell, ohne Konto"
+    },
+    {
+      "id": "navigator",
+      "kind": "external",
+      "name": "DB Navigator",
+      "x": 680,
+      "y": 240,
+      "note": "Teilt Links an KackZug; wird zum Öffnen einer Verbindung gestartet"
+    },
+    {
+      "id": "github",
+      "kind": "external",
+      "name": "GitHub Releases",
+      "x": 680,
+      "y": 440,
+      "note": "Updates (APK)"
+    }
+  ],
+  "lines": [
+    {
+      "id": "s1",
+      "from": "app",
+      "to": "speicher",
+      "protocol": "Datei",
+      "note": ""
+    },
+    {
+      "id": "s2",
+      "from": "pruefung",
+      "to": "speicher",
+      "protocol": "Datei",
+      "note": ""
+    },
+    {
+      "id": "s3",
+      "from": "app",
+      "to": "bahn",
+      "protocol": "HTTPS",
+      "note": ""
+    },
+    {
+      "id": "s4",
+      "from": "pruefung",
+      "to": "bahn",
+      "protocol": "HTTPS",
+      "note": ""
+    },
+    {
+      "id": "s5",
+      "from": "navigator",
+      "to": "app",
+      "protocol": "Android-Intent (Teilen)",
+      "note": ""
+    },
+    {
+      "id": "s6",
+      "from": "app",
+      "to": "github",
+      "protocol": "HTTPS",
+      "note": ""
+    },
+    {
+      "id": "s7",
+      "from": "app",
+      "to": "api:releases",
+      "protocol": "HTTPS",
+      "note": ""
+    }
+  ]
+}
