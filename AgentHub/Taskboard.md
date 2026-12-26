@@ -68,6 +68,10 @@ Critical path: T-001 -> T-004 -> T-005/T-006 -> T-008 -> T-012/T-015 -> T-016 ->
 - [x] **T-075** Gesamtprüfung M2 · owner: @Core · milestone-check: M2 · origin: Board 2026-12-17
   - Prüfe, ob der Stand auf dev als Ganzes funktioniert, nicht nur jede Aufgabe für sich: baue das Projekt mit seinen eigenen Skripten, führe alle Tests aus und starte die App kurz, wo das geht. Typische Lücken: eine neue Klasse nicht registriert, zwei Aufgaben haben dieselbe Stelle geändert, ein Build-Ziel bricht. Kleine, eindeutige Integrationsfehler behebst du hier; alles Größere als Folgeaufgabe, was nur der Entwickler prüfen kann (auf dem Gerät, Aussehen) als manuelle Folgeaufgabe.
   - **DoD:** Build und alle Tests auf dev grün; Befunde stehen als Folgeaufgaben da.
+- [ ] **T-080** Abnahme M2 · owner: @Dev · acceptance-of-milestone: M2 · origin: Board 2026-12-26
+  - Den Meilenstein M2 als Ganzes testen (auf dem Gerät, von Hand), Punkt für Punkt. Was nicht passt, als Rückmeldung; daraus werden Aufgaben.
+  - **DoD:** Alle Punkte geprüft.
+  - [ ] Android-Build auf dev prüfen (aus T-075): Auf einem Rechner mit installiertem Android-Workload `dotnet build KackZug.slnx` auf dev ausführen und die App auf einem Gerät oder Emulator kurz starten.
 
 ## M3 / E-07: Planung und Details (2026-10-21, developer choice B1, B2, B4; dev branch only)
 - [x] **T-031** Plan next week: WeekSwitcher "Diese Woche / Naechste Woche", AppData.NextWeek (created on first open: copy or empty), rollover takes NextWeek, checks use it · owner: @Core · origin: Backlog B1 · claimed: @Core @ 2026-10-21
