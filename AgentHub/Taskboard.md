@@ -296,6 +296,9 @@ Critical path: T-001 -> T-004 -> T-005/T-006 -> T-008 -> T-012/T-015 -> T-016 ->
 - B5 Official Timetables API with the user's own key as second data source · D-002
 - B6 (-> T-036, done) Optional: alarms may bypass "Bitte nicht stoeren" · Vision §7
 - B7 Smaller APK (arm64 only) · open size question
+- [ ] **T-082** Abnahme: Bauplan im Baukasten öffnen und ansehen · owner: @Dev · priority: next · follow-up-of: T-078 · from-run: 2739 · acceptance-of: T-078 · origin: Board 2026-12-26
+  - KackZug im Baukasten öffnen, Seiten, Pfeile, Fotos und Lückenliste durchsehen, einmal speichern Grund laut Lauf zu T-078: Die Prüfung ist bestanden, das Öffnen im Board kann nur der Entwickler prüfen
+  - **DoD:** Baukasten zeigt alle 12 Seiten mit Fotos, Speichern klappt ohne Fehlermeldung
 - [ ] **T-081** Abnahme: OpenBoards-Zugang beantragen und Bedingungen festhalten · owner: @Dev · priority: next · follow-up-of: T-077 · from-run: 2736 · acceptance-of: T-077 · origin: Board 2026-12-26
   - DB-Kundenkonto und Anmeldung im DB API Marketplace, Anwendung anlegen, kostenlosen OpenBoards-Plan abonnieren. Bedingungen (gewerblich, Namensnennung, Limits, Weitergabe über eigenen Server) in AgentHub/recherche/bahndaten-und-tueranzeige.md eintragen; eine Beispielantwort ohne Schlüssel als Testdatei ablegen. Grund laut Lauf zu T-077: Der Marketplace war bei der Recherche in Wartung; Lizenz, gewerbliche Nutzung und Weitergabe über einen eigenen Server sind für OpenBoards noch nicht bestätigt. Konto und Schlüssel darf nur der Entwickler anlegen.
   - **DoD:** Bedingungen stehen in der Recherche-Datei; Beispielantwort unter AgentHub/specs/samples/; Entscheidung Bezahlversion mit OpenBoards ja/nein im DecisionLog.
